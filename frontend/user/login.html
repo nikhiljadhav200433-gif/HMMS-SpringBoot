@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMMS — Patient Login</title>
+    <link rel="shortcut icon" href="assets/img/favicon.ico">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+<div class="auth-page">
+
+    <!-- ── Left Brand Panel ── -->
+    <aside class="auth-brand">
+        <a href="../index.html" class="brand-logo">
+            <div class="mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <span class="word">H<b>M</b>MS</span>
+        </a>
+        <div class="brand-body">
+            <div class="brand-eyebrow">Patient Portal</div>
+            <h1 class="brand-headline">Your Health,<br><span>Monitored Daily</span></h1>
+            <p class="brand-sub">Track blood pressure, blood sugar, temperature, and manage your family members — all in one secure place.</p>
+            <div class="brand-features">
+                <div class="brand-feature">
+                    <div class="bf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+                    <span class="bf-text">Real-time BP & Sugar Monitoring</span>
+                </div>
+                <div class="brand-feature">
+                    <div class="bf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                    <span class="bf-text">Family Member Health Profiles</span>
+                </div>
+                <div class="brand-feature">
+                    <div class="bf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                    <span class="bf-text">Detailed History & Reports</span>
+                </div>
+            </div>
+        </div>
+        <div class="brand-footer">© 2024 HMMS. All rights reserved.</div>
+    </aside>
+
+    <!-- ── Right Form Panel ── -->
+    <main class="auth-form-panel">
+        <a href="../index.html" class="mobile-logo" style="display:none">
+            <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <span class="word">H<b>M</b>MS</span>
+        </a>
+
+        <div class="auth-card">
+            <div class="auth-card-header">
+                <a href="../index.html" class="back-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    Back to Home
+                </a>
+                <h1>Welcome Back</h1>
+                <p>Sign in to access your health dashboard</p>
+            </div>
+
+            <form class="auth-form" onsubmit="doLogin(event)">
+                <div class="form-field">
+                    <label for="emailormob">Email or Mobile Number</label>
+                    <div class="input-wrap">
+                        <input type="text" id="emailormob" placeholder="you@email.com or 9876543210" required oninput="validateLoginIdentity()">
+                    </div>
+                    <span class="field-error" id="identity-error"></span>
+                </div>
+
+                <div class="form-field">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <input type="password" id="password" class="has-icon" placeholder="Enter your password" required>
+                        <button type="button" class="input-icon-btn" onclick="togglePwd('password',this)" aria-label="Toggle password">
+                            <svg id="eye-pw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-row-link">
+                    <a href="forgot-password.html">Forgot password?</a>
+                </div>
+
+                <div class="auth-alert error" id="login-error"></div>
+
+                <button type="submit" class="btn-auth" id="loginBtn">
+                    <span class="spinner"></span>
+                    <span class="btn-label">Sign In</span>
+                </button>
+            </form>
+
+            <div class="auth-footer-link">
+                Don't have an account? <a href="register.html">Create one free</a>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="../js/api.js"></script>
+<script>
+    if (localStorage.getItem('hmms_token')) window.location.href = 'dashboard.html';
+    if (new URLSearchParams(window.location.search).get('expired') === '1') showErr('Your session has expired. Please log in again.');
+
+    function showErr(msg) {
+        const d = document.getElementById('login-error');
+        d.textContent = msg; d.classList.add('show');
+    }
+
+    function togglePwd(id, btn) {
+        const inp = document.getElementById(id);
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+        btn.style.opacity = inp.type === 'text' ? '1' : '0.5';
+    }
+
+    async function doLogin(e) {
+        e.preventDefault();
+        if (!validateLoginIdentity()) return;
+        const emailormob = document.getElementById('emailormob').value.trim();
+        const password = document.getElementById('password').value;
+        const btn = document.getElementById('loginBtn');
+        const errDiv = document.getElementById('login-error');
+        btn.disabled = true; btn.classList.add('loading');
+        errDiv.classList.remove('show');
+        try {
+            const res = await fetch('http://localhost:8080/api/auth/user/login', {
+                method:'POST', headers:{'Content-Type':'application/json'},
+                body: JSON.stringify({emailormob, password})
+            });
+            const data = await res.json();
+            if (data.success) {
+                localStorage.setItem('hmms_token', data.token);
+                localStorage.setItem('hmms_userId', data.userId);
+                localStorage.setItem('hmms_fullName', data.fullName);
+                window.location.href = 'dashboard.html';
+            } else {
+                showErr(data.message || 'Invalid credentials. Please try again.');
+            }
+        } catch (err) {
+            showErr('Cannot reach server. Please make sure Spring Boot is running on port 8080.');
+        }
+        btn.disabled = false; btn.classList.remove('loading');
+    }
+
+    function validateLoginIdentity() {
+        const inp = document.getElementById('emailormob');
+        const err = document.getElementById('identity-error');
+        const val = inp.value.trim();
+        inp.classList.remove('invalid'); err.textContent = '';
+        if (!val) return false;
+        if (/^\d+$/.test(val)) {
+            if (val.length !== 10) { inp.classList.add('invalid'); err.textContent = 'Mobile number must be exactly 10 digits.'; return false; }
+            return true;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+            inp.classList.add('invalid'); err.textContent = 'Please enter a valid email or 10-digit mobile number.'; return false;
+        }
+        return true;
+    }
+</script>
+</body>
+</html>

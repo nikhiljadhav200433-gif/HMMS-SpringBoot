@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - HMMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/shared.css">
+    <style>
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+        .about-grid p { color: var(--muted); font-size: 15.5px; line-height: 1.8; margin-bottom: 18px; }
+        .about-visual {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 8px;
+            box-shadow: 0 30px 70px -24px rgba(11,37,64,0.18);
+        }
+        .about-visual-inner {
+            background: var(--navy);
+            border-radius: 14px;
+            padding: 48px 32px;
+            text-align: center;
+        }
+        .about-visual-inner svg { width: 56px; height: 56px; color: var(--teal-light); margin-bottom: 18px; }
+        .about-visual-inner h4 { font-family: 'Lora', serif; color: var(--white); font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+        .about-visual-inner p { color: rgba(255,255,255,0.6); font-size: 14px; margin: 0; }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+        }
+        .value-item { text-align: left; }
+        .value-num { font-family: 'Lora', serif; font-size: 13px; font-weight: 600; color: var(--teal); margin-bottom: 14px; }
+        .value-item h4 { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+        .value-item p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+
+        @media (max-width: 1024px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .values-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 680px) {
+            .values-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <div class="mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </div>
+            <span class="word">H<b>M</b>MS</span>
+        </a>
+        <div class="nav-center">
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About</a>
+            <a href="features.html">Features</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-links">
+            <a href="user/login.html" class="btn btn-ghost">Patient Login</a>
+            <a href="admin/login.html" class="btn btn-navy">Admin Portal</a>
+        </div>
+        <button class="nav-burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+    <div class="nav-mobile-menu" id="navMobileMenu">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="features.html">Features</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-mobile-actions">
+            <a href="user/login.html" class="btn btn-ghost">Patient Login</a>
+            <a href="admin/login.html" class="btn btn-navy">Admin Portal</a>
+        </div>
+    </div>
+
+
+    <header class="page-header">
+        <div class="page-eyebrow">About HMMS</div>
+        <h1>Built for families who care about health.</h1>
+        <p>We started HMMS with one belief — tracking your family's health shouldn't need a notebook, a spreadsheet, or a dozen different apps.</p>
+    </header>
+
+    <section class="section reveal">
+        <div class="about-grid">
+            <div>
+                <div class="eyebrow-sm">Our Story</div>
+                <h2 class="section-title" style="margin-bottom:22px;">One place for every reading that matters</h2>
+                <p>Most families track health the same way — a notebook by the medicine cabinet, scattered photos of BP monitor readings, or simply relying on memory. None of it holds up over time, and none of it helps a doctor see the full picture.</p>
+                <p>HMMS was built to fix that. One account, every family member, every reading — blood pressure, blood sugar, and body temperature — logged with a timestamp and instantly classified against medical reference ranges.</p>
+                <p>Whether you're caring for aging parents, monitoring a child's fever, or keeping your own numbers in check, HMMS gives you the complete history in seconds, not minutes of searching.</p>
+            </div>
+            <div class="about-visual">
+                <div class="about-visual-inner">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    <h4>Clarity, not clutter</h4>
+                    <p>Every vital sign, organized and explained — for every person you care about.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section reveal" style="padding-top:0;">
+        <div class="section-head">
+            <div class="eyebrow-sm">What We Stand For</div>
+            <h2 class="section-title">The principles behind HMMS</h2>
+        </div>
+        <div class="values-grid">
+            <div class="value-item">
+                <div class="value-num">Privacy</div>
+                <h4>Your data, your eyes only</h4>
+                <p>Every account is protected with secure authentication. No one sees your family's health records but you.</p>
+            </div>
+            <div class="value-item">
+                <div class="value-num">Clarity</div>
+                <h4>No medical jargon</h4>
+                <p>Every reading is shown in plain terms — Normal, Low, High — based on accepted medical ranges.</p>
+            </div>
+            <div class="value-item">
+                <div class="value-num">Simplicity</div>
+                <h4>Built for everyone</h4>
+                <p>No training needed. If you can use a calculator, you can use HMMS to log a reading in seconds.</p>
+            </div>
+            <div class="value-item">
+                <div class="value-num">Reliability</div>
+                <h4>Always available</h4>
+                <p>Your family's complete health history, accessible anytime you need to check it or share it with a doctor.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-wrap reveal">
+        <div class="cta-card">
+            <h2>Ready to start tracking?</h2>
+            <p>Join families who trust HMMS to keep their health records organized and accessible.</p>
+            <div class="cta-btns">
+                <a href="user/register.html" class="btn btn-white btn-lg">Create Free Account</a>
+                <a href="contact.html" class="btn btn-outline-light btn-lg">Talk to Us</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">
+            <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+            <span>HMMS</span>
+        </div>
+        <div class="footer-copy">© 2024 Health Monitoring Management System. All rights reserved.</div>
+        <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="features.html">Features</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+    <script src="js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMMS - BP History Details</title>
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="page-wrapper">
+            <div class="content">
+                <div class="row">
+                    <div class="col-sm-4 col-3"><h4 class="page-title">BP History - <span id="member-name"></span></h4></div>
+                    <div class="col-sm-8 col-9 text-right m-b-20">
+                        <a href="history-bp.html" class="btn btn-default btn-rounded float-right"><i class="fa fa-arrow-left"></i> Back</a>
+                        <a href="add-bp.html" class="btn btn-primary btn-rounded float-right" style="margin-right:8px"><i class="fa fa-plus"></i> Add BP</a>
+                    </div>
+                </div>
+                <div class="row" id="member-info-row"></div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-border table-striped custom-table mb-0" id="detail-table">
+                                <thead>
+                                    <tr><th>S.No</th><th>SYS (mmHg)</th><th>DIA (mmHg)</th><th>Pulses (/min)</th><th>Date &amp; Time</th><th>Status</th><th class="text-right">Action</th></tr>
+                                </thead>
+                                <tbody id="bp-tbody">
+                                    <tr><td colspan="7" style="text-align:center;">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar-overlay" data-reff=""></div>
+    <script src="assets/js/jquery-3.2.1.min.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/jquery.slimscroll.js"></script>
+    <script src="assets/js/jquery.dataTables.min.js"></script>
+    <script src="assets/js/dataTables.bootstrap4.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/layout.js"></script>
+    <script>
+        injectUserLayout();
+        const memberId = new URLSearchParams(window.location.search).get('memberId');
+        if (!memberId) window.location.href = 'history-bp.html';
+
+        function getBpStatus(sys, dia) {
+            if (sys <= 90 && dia <= 60) return '<span class="badge badge-info">Low BP</span>';
+            if (sys < 120 && dia < 80) return '<span class="badge badge-success">Normal BP</span>';
+            if (sys < 140 && dia < 90) return '<span class="badge badge-warning">Little High BP</span>';
+            return '<span class="badge badge-danger">High BP</span>';
+        }
+
+        async function loadHistory() {
+            try {
+                const data = await apiGet('/user/bp/history/' + memberId);
+                if (data.member) {
+                    document.getElementById('member-name').textContent = data.member.fullName;
+                    document.getElementById('member-info-row').innerHTML = `
+                        <div class="col-md-12">
+                            <div class="card-box" style="padding:12px;">
+                                <b>${data.member.fullName}</b> | Age: ${data.member.age} | Gender: ${data.member.gender} | Weight: ${data.member.weight} | Relation: ${data.member.relation}
+                            </div>
+                        </div>`;
+                }
+                const records = data.records || [];
+                const tbody = document.getElementById('bp-tbody');
+                if (records.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No BP records found for this member.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = records.map((r, i) => `
+                    <tr>
+                        <td>${i+1}</td>
+                        <td>${r.sys}</td>
+                        <td>${r.dia}</td>
+                        <td>${r.pulses}</td>
+                        <td>${formatDate(r.enterDate)}</td>
+                        <td>${getBpStatus(r.sys, r.dia)}</td>
+                        <td class="text-right">
+                            <a href="#" onclick="deleteRecord(${r.id})" class="btn btn-sm btn-danger"><i class="fa fa-trash-o"></i></a>
+                        </td>
+                    </tr>`).join('');
+            } catch (e) {
+                document.getElementById('bp-tbody').innerHTML = '<tr><td colspan="7">Error loading data.</td></tr>';
+            }
+        }
+
+        async function deleteRecord(id) {
+            if (!confirm('Delete this BP record?')) return;
+            const data = await apiDelete('/user/bp/' + id);
+            if (data.success) { alert('Deleted'); loadHistory(); }
+            else alert('Delete failed');
+        }
+
+        loadHistory();
+    </script>
+</body>
+</html>

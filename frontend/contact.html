@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - HMMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/shared.css">
+    <style>
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 56px;
+        }
+
+        .contact-info-item {
+            display: flex; align-items: flex-start; gap: 16px;
+            padding: 22px 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .contact-info-item:last-child { border-bottom: none; }
+        .ci-ico {
+            width: 42px; height: 42px;
+            border-radius: 11px;
+            background: rgba(13,148,136,0.1);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .ci-ico svg { width: 20px; height: 20px; color: var(--teal); }
+        .contact-info-item h4 { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+        .contact-info-item p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+        .contact-form {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 24px 60px -24px rgba(11,37,64,0.15);
+        }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 7px; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14.5px;
+            color: var(--ink);
+            background: var(--paper);
+            transition: all 0.2s ease;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--teal);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(13,148,136,0.12);
+        }
+        .form-group textarea { resize: vertical; min-height: 110px; }
+
+        .submit-btn {
+            width: 100%;
+            justify-content: center;
+            margin-top: 4px;
+        }
+
+        .form-success {
+            display: none;
+            background: rgba(13,148,136,0.08);
+            border: 1px solid rgba(13,148,136,0.25);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 13.5px;
+            color: var(--teal-dark);
+            font-weight: 600;
+            margin-bottom: 16px;
+            align-items: center;
+            gap: 8px;
+        }
+        .form-success svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+        @media (max-width: 900px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+            <span class="word">H<b>M</b>MS</span>
+        </a>
+        <div class="nav-center">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="features.html">Features</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html" class="active">Contact</a>
+        </div>
+        <div class="nav-links">
+            <a href="user/login.html" class="btn btn-ghost">Patient Login</a>
+            <a href="admin/login.html" class="btn btn-navy">Admin Portal</a>
+        </div>
+        <button class="nav-burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+    <div class="nav-mobile-menu" id="navMobileMenu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="features.html">Features</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html" class="active">Contact</a>
+        <div class="nav-mobile-actions">
+            <a href="user/login.html" class="btn btn-ghost">Patient Login</a>
+            <a href="admin/login.html" class="btn btn-navy">Admin Portal</a>
+        </div>
+    </div>
+
+
+    <header class="page-header">
+        <div class="page-eyebrow">Contact</div>
+        <h1>We're here to help.</h1>
+        <p>Have a question, found a bug, or need help with your account? Reach out below.</p>
+    </header>
+
+    <section class="section reveal">
+        <div class="contact-grid">
+
+            <div>
+                <div class="eyebrow-sm">Get In Touch</div>
+                <h2 class="section-title" style="font-size: 28px; margin-bottom: 28px;">Other ways to reach us</h2>
+
+                <div class="contact-info-item">
+                    <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="m22 7-10 7L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>support@hmms-health.com<br>We typically reply within 24 hours.</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></div>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+91 98765 43210<br>Mon – Sat, 9:00 AM to 7:00 PM IST</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                    <div>
+                        <h4>Office</h4>
+                        <p>Nashik, Maharashtra, India</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+                    <div>
+                        <h4>Support Hours</h4>
+                        <p>Monday – Saturday<br>9:00 AM – 7:00 PM IST</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <div class="form-success" id="form-success">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    Message sent! We'll get back to you within 24 hours.
+                </div>
+
+                <form id="contactForm" onsubmit="handleSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" required placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" required placeholder="you@example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <select required>
+                            <option value="">Select a topic</option>
+                            <option>Account Help</option>
+                            <option>Report a Bug</option>
+                            <option>Feature Request</option>
+                            <option>General Inquiry</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea required placeholder="How can we help?"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-teal btn-lg submit-btn">
+                        Send Message
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">
+            <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+            <span>HMMS</span>
+        </div>
+        <div class="footer-copy">© 2024 Health Monitoring Management System. All rights reserved.</div>
+        <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="features.html">Features</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </footer>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            document.getElementById('form-success').style.display = 'flex';
+            document.getElementById('contactForm').reset();
+            setTimeout(() => {
+                document.getElementById('form-success').style.display = 'none';
+            }, 5000);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+    <script src="js/nav.js"></script>
+</body>
+</html>

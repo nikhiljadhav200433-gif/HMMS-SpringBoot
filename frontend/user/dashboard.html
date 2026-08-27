@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <title>HMMS - Dashboard</title>
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="main-wrapper">
+    <!-- Header + Sidebar injected by layout.js -->
+    <div class="page-wrapper">
+        <div class="content">
+
+            <!-- Welcome row -->
+            <div class="row mb-3">
+                <div class="col-12">
+                    <div style="background:linear-gradient(120deg,#0b2540 60%,#0d9488);border-radius:16px;padding:28px 32px;color:#fff;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+                        <div>
+                            <p style="margin:0;font-size:13px;opacity:.7;font-weight:600;letter-spacing:.5px;text-transform:uppercase;">Patient Portal</p>
+                            <h2 id="welcome-msg" style="margin:6px 0 4px;font-size:22px;font-weight:800;color:#fff;"></h2>
+                            <p style="margin:0;font-size:14px;opacity:.75;">Monitor your health records and family members from one place.</p>
+                        </div>
+                        <a href="add-bp.html" class="btn btn-primary" style="background:#fff!important;color:#0b2540!important;border:none!important;font-weight:700;border-radius:10px!important;padding:10px 22px;">
+                            <i class="fa fa-plus"></i> Add Record
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stat cards -->
+            <div class="row">
+                <div class="col-xl-3 col-md-6 col-sm-6 col-12">
+                    <div class="dash-widget">
+                        <span class="dash-widget-bg1"><i class="fa fa-users"></i></span>
+                        <div class="dash-widget-info text-right">
+                            <h3 id="stat-members">-</h3>
+                            <span class="widget-title1">Family Members</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6 col-sm-6 col-12">
+                    <div class="dash-widget">
+                        <span class="dash-widget-bg2"><i class="fa fa-heartbeat"></i></span>
+                        <div class="dash-widget-info text-right">
+                            <h3 id="stat-bp">-</h3>
+                            <span class="widget-title2">BP Records</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6 col-sm-6 col-12">
+                    <div class="dash-widget">
+                        <span class="dash-widget-bg3"><i class="fa fa-tint"></i></span>
+                        <div class="dash-widget-info text-right">
+                            <h3 id="stat-sugar">-</h3>
+                            <span class="widget-title3">Sugar Records</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6 col-sm-6 col-12">
+                    <div class="dash-widget">
+                        <span class="dash-widget-bg4"><i class="fa fa-thermometer-half"></i></span>
+                        <div class="dash-widget-info text-right">
+                            <h3 id="stat-temp">-</h3>
+                            <span class="widget-title4">Temp Records</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick links + Health Ranges -->
+            <div class="row">
+                <!-- Quick links -->
+                <div class="col-md-5 col-12">
+                    <div class="card-box" style="height:100%">
+                        <h4 class="card-title"><i class="fa fa-bolt" style="color:#0d9488;margin-right:8px"></i>Quick Actions</h4>
+                        <div style="display:flex;flex-direction:column;gap:10px;">
+                            <a href="add-member.html" style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#f6f8fa;border-radius:10px;text-decoration:none;color:#0a1929;font-weight:600;font-size:14px;transition:all .2s;" onmouseover="this.style.background='#ecfdf5';this.style.color='#0d9488'" onmouseout="this.style.background='#f6f8fa';this.style.color='#0a1929'">
+                                <span style="width:36px;height:36px;background:#0d9488;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa fa-user-plus" style="color:#fff"></i></span>
+                                Add Family Member
+                            </a>
+                            <a href="add-bp.html" style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#f6f8fa;border-radius:10px;text-decoration:none;color:#0a1929;font-weight:600;font-size:14px;transition:all .2s;" onmouseover="this.style.background='#eff6ff';this.style.color='#0b2540'" onmouseout="this.style.background='#f6f8fa';this.style.color='#0a1929'">
+                                <span style="width:36px;height:36px;background:#0b2540;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa fa-heartbeat" style="color:#fff"></i></span>
+                                Add BP Reading
+                            </a>
+                            <a href="add-sugar.html" style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#f6f8fa;border-radius:10px;text-decoration:none;color:#0a1929;font-weight:600;font-size:14px;transition:all .2s;" onmouseover="this.style.background='#f5f3ff';this.style.color='#7c3aed'" onmouseout="this.style.background='#f6f8fa';this.style.color='#0a1929'">
+                                <span style="width:36px;height:36px;background:#7c3aed;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa fa-tint" style="color:#fff"></i></span>
+                                Add Sugar Reading
+                            </a>
+                            <a href="add-temparture.html" style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#f6f8fa;border-radius:10px;text-decoration:none;color:#0a1929;font-weight:600;font-size:14px;transition:all .2s;" onmouseover="this.style.background='#fff7ed';this.style.color='#ea580c'" onmouseout="this.style.background='#f6f8fa';this.style.color='#0a1929'">
+                                <span style="width:36px;height:36px;background:#ea580c;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa fa-thermometer-half" style="color:#fff"></i></span>
+                                Add Temperature
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Ranges -->
+                <div class="col-md-7 col-12">
+                    <div class="card-box" style="height:100%">
+                        <h4 class="card-title"><i class="fa fa-sliders" style="color:#0d9488;margin-right:8px"></i>Health Testing Ranges</h4>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Test Name</th>
+                                        <th>Description / Range</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="range-table-body">
+                                    <tr><td colspan="2" style="text-align:center;color:#94a3b8;padding:20px">Loading ranges…</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="sidebar-overlay" data-reff=""></div>
+
+<script src="assets/js/jquery-3.2.1.min.js"></script>
+<script src="assets/js/popper.min.js"></script>
+<script src="assets/js/bootstrap.min.js"></script>
+<script src="assets/js/jquery.slimscroll.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/layout.js"></script>
+<script>
+    injectUserLayout();
+
+    document.getElementById('welcome-msg').textContent =
+        'Welcome back, ' + (getFullName() || 'User') + '!';
+
+    async function loadDashboard() {
+        // Load members count
+        try {
+            const members = await apiGet('/user/members');
+            document.getElementById('stat-members').textContent =
+                Array.isArray(members) ? members.length : 0;
+        } catch(e) { document.getElementById('stat-members').textContent = '0'; }
+
+        // Load ranges
+        try {
+            const ranges = await apiGet('/admin/ranges', authHeaders());
+            const tbody = document.getElementById('range-table-body');
+            if (!Array.isArray(ranges) || ranges.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="2" style="text-align:center;color:#94a3b8">No ranges configured yet.</td></tr>';
+            } else {
+                tbody.innerHTML = ranges.map(r =>
+                    `<tr><td><strong>${r.testName || ''}</strong></td><td>${r.description || ''}</td></tr>`
+                ).join('');
+            }
+        } catch(e) {
+            document.getElementById('range-table-body').innerHTML =
+                '<tr><td colspan="2" style="text-align:center;color:#94a3b8">Could not load ranges.</td></tr>';
+        }
+
+        // Load BP count
+        try {
+            const bp = await apiGet('/user/bp');
+            document.getElementById('stat-bp').textContent =
+                Array.isArray(bp) ? bp.length : 0;
+        } catch(e) { document.getElementById('stat-bp').textContent = '0'; }
+
+        // Load Sugar count
+        try {
+            const sugar = await apiGet('/user/sugar');
+            document.getElementById('stat-sugar').textContent =
+                Array.isArray(sugar) ? sugar.length : 0;
+        } catch(e) { document.getElementById('stat-sugar').textContent = '0'; }
+
+        // Load Temperature count
+        try {
+            const temp = await apiGet('/user/temperature');
+            document.getElementById('stat-temp').textContent =
+                Array.isArray(temp) ? temp.length : 0;
+        } catch(e) { document.getElementById('stat-temp').textContent = '0'; }
+    }
+
+    loadDashboard();
+</script>
+</body>
+</html>

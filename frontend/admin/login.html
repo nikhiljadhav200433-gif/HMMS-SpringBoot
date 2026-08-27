@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMMS — Admin Login</title>
+    <link rel="shortcut icon" href="assets/img/favicon.ico">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+<div class="auth-page">
+    <aside class="auth-brand">
+        <a href="../index.html" class="brand-logo">
+            <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <span class="word">H<b>M</b>MS</span>
+        </a>
+        <div class="brand-body">
+            <div class="brand-eyebrow">Admin Portal</div>
+            <h1 class="brand-headline">System<br><span>Administration</span></h1>
+            <p class="brand-sub">Manage users, configure health ranges, review reports and oversee the full HMMS platform.</p>
+            <div class="brand-features">
+                <div class="brand-feature">
+                    <div class="bf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                    <span class="bf-text">User & Patient Management</span>
+                </div>
+                <div class="brand-feature">
+                    <div class="bf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+                    <span class="bf-text">Health Range Configuration</span>
+                </div>
+                <div class="brand-feature">
+                    <div class="bf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+                    <span class="bf-text">System Reports & Analytics</span>
+                </div>
+            </div>
+        </div>
+        <div class="brand-footer">© 2024 HMMS. All rights reserved.</div>
+    </aside>
+
+    <main class="auth-form-panel">
+        <a href="../index.html" class="mobile-logo" style="display:none">
+            <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <span class="word">H<b>M</b>MS</span>
+        </a>
+        <div class="auth-card">
+            <div class="auth-card-header">
+                <a href="../index.html" class="back-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back to Home</a>
+                <div class="admin-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Administrator Access
+                </div>
+                <h1>Admin Login</h1>
+                <p>Sign in to the administration portal</p>
+            </div>
+
+            <form class="auth-form" onsubmit="doAdminLogin(event)">
+                <div class="form-field">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter admin username" required>
+                </div>
+                <div class="form-field">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <input type="password" id="password" class="has-icon" placeholder="Enter admin password" required>
+                        <button type="button" class="input-icon-btn" onclick="togglePwd('password',this)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-row-link">
+                    <a href="forgot-password.html">Forgot password?</a>
+                </div>
+                <div class="auth-alert error" id="login-error"></div>
+                <button type="submit" class="btn-auth" id="loginBtn">
+                    <span class="spinner"></span>
+                    <span class="btn-label">Sign In to Admin</span>
+                </button>
+            </form>
+
+            <div class="auth-footer-link">
+                Patient? <a href="../user/login.html">Go to Patient Login</a>
+            </div>
+        </div>
+    </main>
+</div>
+<script src="../js/api.js"></script>
+<script>
+    if (localStorage.getItem('hmms_admin_token')) window.location.href = 'dashboard.html';
+    if (new URLSearchParams(window.location.search).get('expired') === '1') {
+        const d = document.getElementById('login-error');
+        d.textContent = 'Your session has expired. Please log in again.'; d.classList.add('show');
+    }
+    function togglePwd(id,btn){const i=document.getElementById(id);i.type=i.type==='password'?'text':'password';btn.style.opacity=i.type==='text'?'1':'0.5';}
+    async function doAdminLogin(e){
+        e.preventDefault();
+        const username=document.getElementById('username').value.trim();
+        const password=document.getElementById('password').value;
+        const btn=document.getElementById('loginBtn');
+        const errDiv=document.getElementById('login-error');
+        btn.disabled=true;btn.classList.add('loading');errDiv.classList.remove('show');
+        try{
+            const res=await fetch('http://localhost:8080/api/auth/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})});
+            const data=await res.json();
+            if(data.success){
+                localStorage.setItem('hmms_admin_token',data.token);
+                localStorage.setItem('hmms_admin_id',data.adminId);
+                localStorage.setItem('hmms_admin_name',data.adminName||data.userName);
+                window.location.href='dashboard.html';
+            }else{errDiv.textContent=data.message||'Invalid credentials.';errDiv.classList.add('show');}
+        }catch(err){errDiv.textContent='Server not reachable. Please check Spring Boot is running on port 8080.';errDiv.classList.add('show');}
+        btn.disabled=false;btn.classList.remove('loading');
+    }
+</script>
+</body>
+</html>

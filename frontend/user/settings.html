@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMMS - Settings</title>
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="page-wrapper">
+            <div class="content">
+                <div class="row"><div class="col-sm-12"><h4 class="page-title">Settings - Change Password</h4></div></div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card-box">
+                            <h4 class="card-title">Change Password</h4>
+                            <div id="msg-div"></div>
+                            <form onsubmit="changePassword(event)">
+                                <div class="form-group">
+                                    <label>Current Password</label>
+                                    <input type="password" class="form-control" id="currentPassword" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>New Password</label>
+                                    <input type="password" class="form-control" id="newPassword" required minlength="6">
+                                </div>
+                                <div class="form-group">
+                                    <label>Confirm New Password</label>
+                                    <input type="password" class="form-control" id="confirmPassword" required>
+                                </div>
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-primary" id="saveBtn">Change Password</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar-overlay" data-reff=""></div>
+    <script src="assets/js/jquery-3.2.1.min.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/jquery.slimscroll.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/layout.js"></script>
+    <script>
+        injectUserLayout();
+        async function changePassword(e) {
+            e.preventDefault();
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+            const msgDiv = document.getElementById('msg-div');
+            if (newPass !== confirmPass) {
+                msgDiv.innerHTML = '<div class="alert alert-danger">New passwords do not match.</div>';
+                return;
+            }
+            const btn = document.getElementById('saveBtn');
+            btn.disabled = true;
+            try {
+                const data = await apiPut('/user/change-password', {
+                    currentPassword: document.getElementById('currentPassword').value,
+                    newPassword: newPass
+                });
+                if (data.success) {
+                    msgDiv.innerHTML = '<div class="alert alert-success">Password changed successfully!</div>';
+                    document.querySelector('form').reset();
+                } else {
+                    msgDiv.innerHTML = '<div class="alert alert-danger">' + (data.message || 'Failed.') + '</div>';
+                }
+            } catch (err) {
+                msgDiv.innerHTML = '<div class="alert alert-danger">' + (err.message || 'Server error.') + '</div>';
+            }
+            btn.disabled = false;
+        }
+    </script>
+</body>
+</html>

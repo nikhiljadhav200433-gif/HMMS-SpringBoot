@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMMS - Health Monitoring Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --teal:       #0d9488;
+            --teal-light: #14b8a6;
+            --teal-dark:  #0f766e;
+            --navy:       #0b2540;
+            --navy-light: #11335a;
+            --ink:        #0a1929;
+            --paper:      #f6f8fa;
+            --white:      #ffffff;
+            --muted:      #64748b;
+            --line:       #e2e8f0;
+            --rose:       #e11d48;
+            --amber:      #d97706;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .serif { font-family: 'Lora', serif; }
+
+        /* ════════ NAV ════════ */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 20px 64px;
+            background: rgba(246,248,250,0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-logo {
+            display: flex; align-items: center; gap: 12px;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .nav-logo .mark {
+            width: 38px; height: 38px;
+            background: var(--navy);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .nav-logo .mark svg { width: 20px; height: 20px; }
+
+        .nav-logo .word {
+            font-family: 'Lora', serif;
+            font-size: 21px; font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+        .nav-logo .word b { color: var(--teal); }
+
+        .nav-links { display: flex; align-items: center; gap: 14px; }
+
+        .nav-center { display: flex; align-items: center; gap: 32px; }
+        .nav-center a {
+            font-size: 14px; font-weight: 600;
+            color: var(--muted);
+            text-decoration: none;
+            position: relative;
+            padding: 4px 0;
+            transition: color 0.2s ease;
+        }
+        .nav-center a::after {
+            content: '';
+            position: absolute; left: 0; right: 100%; bottom: -2px;
+            height: 2px; border-radius: 2px;
+            background: var(--teal);
+            transition: right 0.25s cubic-bezier(.4,0,.2,1);
+        }
+        .nav-center a:hover { color: var(--navy); }
+        .nav-center a:hover::after { right: 0; }
+        .nav-center a.active { color: var(--teal-dark); }
+        .nav-center a.active::after { right: 0; background: var(--teal); }
+
+        nav { transition: box-shadow 0.25s ease, background 0.25s ease; }
+        nav.scrolled { box-shadow: 0 2px 18px rgba(10,25,41,0.07); }
+        .nav-logo { transition: transform 0.2s ease; }
+        .nav-logo:hover { transform: translateY(-1px); }
+        .nav-logo:hover .mark { transform: rotate(-6deg); }
+        .nav-logo .mark { transition: transform 0.25s cubic-bezier(.34,1.56,.64,1); }
+
+        .nav-tag {
+            display: flex; align-items: center; gap: 7px;
+            font-size: 12.5px; font-weight: 600;
+            color: var(--muted);
+            padding-right: 18px;
+            margin-right: 4px;
+            border-right: 1px solid var(--line);
+        }
+        .nav-tag .pulse-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--teal);
+            box-shadow: 0 0 0 0 rgba(13,148,136,0.5);
+            animation: ringPulse 2s infinite;
+        }
+        @keyframes ringPulse {
+            0%   { box-shadow: 0 0 0 0 rgba(13,148,136,0.45); }
+            70%  { box-shadow: 0 0 0 7px rgba(13,148,136,0); }
+            100% { box-shadow: 0 0 0 0 rgba(13,148,136,0); }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 11px 24px;
+            border-radius: 9px;
+            font-size: 14.5px; font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s cubic-bezier(.4,0,.2,1);
+            cursor: pointer; border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        .btn svg { width: 16px; height: 16px; flex-shrink: 0; transition: transform 0.25s ease; }
+
+        .btn-ghost {
+            background: transparent;
+            border-color: var(--line);
+            color: var(--navy);
+        }
+        .btn-ghost:hover {
+            border-color: var(--navy);
+            background: var(--navy);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-teal {
+            background: var(--teal);
+            color: var(--white);
+            box-shadow: 0 1px 2px rgba(13,148,136,0.2);
+        }
+        .btn-teal:hover {
+            background: var(--teal-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(13,148,136,0.5);
+        }
+        .btn-teal:hover svg { transform: translateX(3px); }
+
+        .btn-navy {
+            background: var(--navy);
+            color: var(--white);
+        }
+        .btn-navy:hover {
+            background: var(--navy-light);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(11,37,64,0.45);
+        }
+
+        .btn-lg { padding: 15px 32px; font-size: 15.5px; border-radius: 11px; }
+
+        /* ════════ HERO ════════ */
+        .hero {
+            position: relative;
+            min-height: 92vh;
+            display: flex; align-items: center;
+            padding: 140px 64px 80px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse 800px 500px at 85% 15%, rgba(13,148,136,0.10), transparent 60%),
+                radial-gradient(ellipse 600px 500px at 10% 90%, rgba(11,37,64,0.06), transparent 60%);
+            z-index: 0;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(11,37,64,0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(11,37,64,0.035) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(ellipse 900px 600px at 70% 30%, black, transparent 75%);
+        }
+
+        .pulse-line {
+            position: absolute;
+            top: 38%; left: 0; right: 0;
+            height: 100px;
+            opacity: 0.5;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            position: relative; z-index: 2;
+            display: grid;
+            grid-template-columns: 1.05fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 9px;
+            padding: 7px 16px 7px 12px;
+            border-radius: 100px;
+            border: 1px solid rgba(13,148,136,0.25);
+            background: rgba(13,148,136,0.07);
+            font-size: 12.5px; font-weight: 700;
+            color: var(--teal-dark);
+            letter-spacing: 0.3px;
+            margin-bottom: 28px;
+        }
+        .eyebrow svg { width: 14px; height: 14px; }
+
+        .hero h1 {
+            font-family: 'Lora', serif;
+            font-size: clamp(38px, 4.6vw, 60px);
+            font-weight: 600;
+            line-height: 1.12;
+            letter-spacing: -1px;
+            color: var(--ink);
+            margin-bottom: 22px;
+        }
+        .hero h1 em {
+            font-style: italic;
+            color: var(--teal);
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 17.5px;
+            color: var(--muted);
+            max-width: 480px;
+            line-height: 1.75;
+            margin-bottom: 38px;
+        }
+
+        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 52px; }
+
+        .trust-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+        .trust-item { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 600; color: var(--navy); }
+        .trust-item svg { width: 18px; height: 18px; color: var(--teal); flex-shrink: 0; }
+
+        .hero-visual { position: relative; display: flex; align-items: center; justify-content: center; }
+
+        .vitals-card {
+            position: relative;
+            width: 100%; max-width: 380px;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 30px 70px -20px rgba(11,37,64,0.22);
+        }
+
+        .vitals-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+        .vitals-head .who { display: flex; align-items: center; gap: 10px; }
+        .vitals-head .avatar {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--teal-light), var(--teal-dark));
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700; font-size: 14px;
+        }
+        .vitals-head .name { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+        .vitals-head .sub { font-size: 12px; color: var(--muted); }
+        .live-pill {
+            display: flex; align-items: center; gap: 5px;
+            font-size: 11px; font-weight: 700;
+            color: var(--teal-dark);
+            background: rgba(13,148,136,0.1);
+            padding: 4px 10px; border-radius: 100px;
+        }
+        .live-pill .d { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); animation: ringPulse 1.6s infinite; }
+
+        .vital-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); }
+        .vital-row:last-child { border-bottom: none; }
+
+        .vital-left { display: flex; align-items: center; gap: 12px; }
+        .vital-ico { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .vital-ico svg { width: 19px; height: 19px; }
+        .ico-rose  { background: rgba(225,29,72,0.1);  color: var(--rose); }
+        .ico-teal  { background: rgba(13,148,136,0.1); color: var(--teal); }
+        .ico-amber { background: rgba(217,119,6,0.1);  color: var(--amber); }
+
+        .vital-label { font-size: 13px; font-weight: 600; color: var(--navy); }
+        .vital-sub { font-size: 11.5px; color: var(--muted); }
+
+        .vital-value { text-align: right; }
+        .vital-num { font-family: 'Lora', serif; font-size: 17px; font-weight: 600; color: var(--ink); }
+        .vital-status { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 100px; display: inline-block; margin-top: 3px; }
+        .status-normal { background: rgba(13,148,136,0.12); color: var(--teal-dark); }
+        .status-high { background: rgba(225,29,72,0.12); color: var(--rose); }
+        .status-warn { background: rgba(217,119,6,0.12); color: var(--amber); }
+        .status-low { background: rgba(11,37,64,0.08); color: var(--navy); }
+        .status-muted { background: rgba(100,116,139,0.1); color: var(--muted); }
+
+        .float-badge {
+            position: absolute;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 12px 16px;
+            box-shadow: 0 16px 40px -12px rgba(11,37,64,0.18);
+            display: flex; align-items: center; gap: 10px;
+            animation: floatY 4s ease-in-out infinite;
+        }
+        .float-badge svg { width: 20px; height: 20px; color: var(--teal); }
+        .float-badge .ftext { font-size: 12px; }
+        .float-badge .ftitle { font-weight: 700; color: var(--ink); }
+        .float-badge .fsub { color: var(--muted); font-size: 10.5px; }
+
+        .badge-1 { top: -24px; left: -36px; animation-delay: 0s; }
+        .badge-2 { bottom: -20px; right: -28px; animation-delay: -2s; }
+
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-10px); }
+        }
+
+        /* ════════ SECTION SHARED ════════ */
+        .section { padding: 110px 64px; max-width: 1280px; margin: 0 auto; }
+        .section-head { max-width: 620px; margin-bottom: 64px; }
+
+        .eyebrow-sm {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 12.5px; font-weight: 700;
+            color: var(--teal-dark);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .eyebrow-sm::before { content: ''; width: 26px; height: 2px; background: var(--teal); display: inline-block; }
+
+        .section-title {
+            font-family: 'Lora', serif;
+            font-size: clamp(30px, 3.6vw, 44px);
+            font-weight: 600;
+            letter-spacing: -0.8px;
+            line-height: 1.2;
+            color: var(--ink);
+            margin-bottom: 16px;
+        }
+
+        .section-sub { color: var(--muted); font-size: 16px; line-height: 1.75; }
+
+        /* ════════ FEATURE CARDS ════════ */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--line);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .card { background: var(--white); padding: 38px 32px; transition: background 0.3s ease; position: relative; }
+        .card:hover { background: #fbfdfd; }
+
+        .card-ico {
+            width: 50px; height: 50px;
+            border-radius: 13px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 22px;
+            transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
+        }
+        .card:hover .card-ico { transform: scale(1.08) rotate(-4deg); }
+        .card-ico svg { width: 24px; height: 24px; }
+
+        .card h3 { font-size: 17.5px; font-weight: 700; color: var(--ink); margin-bottom: 10px; letter-spacing: -0.2px; }
+        .card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+        .card-arrow {
+            position: absolute; top: 36px; right: 32px;
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transform: translate(-6px, 6px);
+            transition: all 0.3s ease;
+        }
+        .card:hover .card-arrow { opacity: 1; transform: translate(0,0); }
+        .card-arrow svg { width: 12px; height: 12px; color: var(--teal); }
+
+        /* ════════ STATS BAND ════════ */
+        .stats-band { background: var(--navy); position: relative; overflow: hidden; padding: 70px 64px; }
+        .stats-band::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+            background-size: 22px 22px;
+            opacity: 0.5;
+        }
+        .stats-inner {
+            position: relative; z-index: 1;
+            max-width: 1280px; margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+        .stat-block { text-align: left; border-left: 2px solid rgba(255,255,255,0.15); padding-left: 22px; }
+        .stat-num { font-family: 'Lora', serif; font-size: 38px; font-weight: 600; color: var(--white); letter-spacing: -1px; }
+        .stat-num span { color: var(--teal-light); }
+        .stat-label { font-size: 13px; color: rgba(255,255,255,0.55); margin-top: 6px; font-weight: 500; }
+
+        /* ════════ HOW IT WORKS ════════ */
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; position: relative; }
+        .step { position: relative; padding-top: 8px; }
+        .step-num {
+            font-family: 'Lora', serif;
+            font-size: 14px; font-weight: 600;
+            color: var(--teal);
+            border: 1.5px solid var(--teal);
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 20px;
+        }
+        .step h4 { font-size: 16.5px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+        .step p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+        /* ════════ CTA ════════ */
+        .cta-wrap { padding: 0 64px 110px; max-width: 1280px; margin: 0 auto; }
+        .cta-card {
+            background: var(--navy);
+            border-radius: 26px;
+            padding: 70px 64px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-card::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse 600px 300px at 50% 0%, rgba(20,184,166,0.18), transparent 70%);
+        }
+        .cta-icon-row { position: relative; z-index: 1; display: flex; justify-content: center; gap: 14px; margin-bottom: 26px; }
+        .cta-icon-row .ci {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .cta-icon-row .ci svg { width: 21px; height: 21px; color: var(--teal-light); }
+
+        .cta-card h2 {
+            position: relative; z-index: 1;
+            font-family: 'Lora', serif;
+            font-size: clamp(28px, 3.6vw, 42px);
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: -0.8px;
+            margin-bottom: 14px;
+        }
+        .cta-card p {
+            position: relative; z-index: 1;
+            color: rgba(255,255,255,0.6);
+            font-size: 16px;
+            max-width: 480px;
+            margin: 0 auto 36px;
+            line-height: 1.7;
+        }
+        .cta-btns { position: relative; z-index: 1; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .btn-white { background: var(--white); color: var(--navy); }
+        .btn-white:hover {
+            background: var(--teal-light);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px -8px rgba(20,184,166,0.5);
+        }
+        .btn-outline-light { background: transparent; border-color: rgba(255,255,255,0.25); color: var(--white); }
+        .btn-outline-light:hover { border-color: var(--white); background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+
+        /* ════════ FOOTER ════════ */
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 36px 64px;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 16px;
+        }
+        .footer-logo { display: flex; align-items: center; gap: 10px; }
+        .footer-logo .mark { width: 30px; height: 30px; background: var(--navy); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+        .footer-logo .mark svg { width: 16px; height: 16px; }
+        .footer-logo span { font-family: 'Lora', serif; font-weight: 600; font-size: 15px; }
+        .footer-copy { font-size: 13px; color: var(--muted); }
+        .footer-links { display: flex; gap: 24px; }
+        .footer-links a { font-size: 13.5px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--teal-dark); }
+
+        /* ════════ REVEAL ════════ */
+        .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ════════ RESPONSIVE ════════ */
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-visual { margin-top: 60px; max-width: 420px; margin-left: auto; margin-right: auto; }
+            .cards-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-inner { grid-template-columns: repeat(2, 1fr); row-gap: 36px; }
+            .steps { grid-template-columns: 1fr; gap: 28px; }
+        }
+
+        @media (max-width: 680px) {
+            nav { padding: 16px 20px; }
+            .nav-tag { display: none; }
+            .hero { padding: 120px 20px 60px; }
+            .section { padding: 70px 20px; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .stats-band { padding: 50px 20px; }
+            .cta-wrap { padding: 0 20px 70px; }
+            .cta-card { padding: 48px 24px; }
+            footer { padding: 28px 20px; flex-direction: column; text-align: center; }
+            .float-badge { display: none; }
+            .trust-row { gap: 14px; }
+        }
+
+        @media (max-width: 420px) {
+            .nav-logo .word { font-size: 18px; }
+            h1 { font-size: 30px !important; }
+        }
+
+        /* ════════ MOBILE NAV (hamburger) ════════ */
+        .nav-burger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            width: 40px; height: 40px;
+            border-radius: 9px;
+            border: 1px solid var(--line);
+            background: var(--white);
+            cursor: pointer;
+            flex-shrink: 0;
+            z-index: 210;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .nav-burger:hover { border-color: var(--teal); transform: translateY(-1px); }
+        .nav-burger span {
+            display: block;
+            width: 19px; height: 2px;
+            background: var(--navy);
+            border-radius: 2px;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+        .nav-burger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .nav-burger.active span:nth-child(2) { opacity: 0; }
+        .nav-burger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .nav-overlay {
+            position: fixed; inset: 0;
+            background: rgba(10,25,41,0.45);
+            z-index: 190;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        .nav-overlay.show { opacity: 1; visibility: visible; }
+
+        .nav-mobile-menu {
+            position: fixed;
+            top: 0; right: 0;
+            height: 100vh;
+            width: min(320px, 84vw);
+            background: var(--white);
+            z-index: 200;
+            padding: 100px 28px 32px;
+            display: flex; flex-direction: column; gap: 10px;
+            box-shadow: -16px 0 40px rgba(10,25,41,0.12);
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+            overflow-y: auto;
+        }
+        .nav-mobile-menu.open { transform: translateX(0); }
+
+        .nav-mobile-menu a:not(.btn) {
+            font-size: 16px; font-weight: 600;
+            color: var(--ink);
+            text-decoration: none;
+            padding: 12px 4px;
+            border-bottom: 1px solid var(--line);
+            transition: color 0.2s ease, padding-left 0.2s ease;
+        }
+        .nav-mobile-menu a:not(.btn):hover { color: var(--teal-dark); padding-left: 8px; }
+        .nav-mobile-menu a.active { color: var(--teal-dark); }
+
+        .nav-mobile-menu .nav-mobile-actions {
+            display: flex; flex-direction: column; gap: 12px;
+            margin-top: 18px;
+        }
+        .nav-mobile-menu .btn { justify-content: center; width: 100%; }
+
+        body.nav-lock { overflow: hidden; }
+
+        @media (max-width: 900px) {
+            .nav-center { display: none; }
+            .nav-links .btn-ghost, .nav-links .btn-navy, .nav-links .nav-tag { display: none; }
+            .nav-burger { display: flex; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════ NAV ═══════ -->
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <div class="mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                </svg>
+            </div>
+            <span class="word">H<b>M</b>MS</span>
+        </a>
+        <div class="nav-center">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About</a>
+            <a href="features.html">Features</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-links">
+            <div class="nav-tag"><div class="pulse-dot"></div> System Online</div>
+            <a href="user/login.html" class="btn btn-ghost">Patient Login</a>
+            <a href="admin/login.html" class="btn btn-navy">Admin Portal</a>
+        </div>
+        <button class="nav-burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+    <div class="nav-mobile-menu" id="navMobileMenu">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="features.html">Features</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-mobile-actions">
+            <a href="user/login.html" class="btn btn-ghost">Patient Login</a>
+            <a href="admin/login.html" class="btn btn-navy">Admin Portal</a>
+        </div>
+    </div>
+
+
+    <!-- ═══════ HERO ═══════ -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+
+        <svg class="pulse-line" viewBox="0 0 1200 100" preserveAspectRatio="none">
+            <path d="M0,50 L280,50 L310,15 L340,85 L370,50 L1200,50" fill="none" stroke="#0d9488" stroke-width="1.5" opacity="0.35"/>
+        </svg>
+
+        <div class="hero-grid">
+            <div class="hero-text reveal visible">
+                <div class="eyebrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                    Family Health Monitoring Platform
+                </div>
+
+                <h1>Your family's<br><em>vital signs</em>,<br>in one place.</h1>
+
+                <p>
+                    Record and track blood pressure, blood sugar, and body
+                    temperature for every member of your family — with
+                    instant health status and complete history.
+                </p>
+
+                <div class="hero-btns">
+                    <a href="user/register.html" class="btn btn-teal btn-lg">
+                        Create Free Account
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                    <a href="user/login.html" class="btn btn-ghost btn-lg">Sign In</a>
+                </div>
+
+                <div class="trust-row">
+                    <div class="trust-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                        Secure &amp; Private
+                    </div>
+                    <div class="trust-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        Real-Time Tracking
+                    </div>
+                    <div class="trust-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Built for Families
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal visible">
+                <div class="float-badge badge-1" id="hv-badge1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 14 -7 7-7-7"/><path d="M12 21V3"/></svg>
+                    <div class="ftext">
+                        <div class="ftitle" id="hv-badge1-title">Sign in to see vitals</div>
+                        <div class="fsub" id="hv-badge1-sub">Live health tracking</div>
+                    </div>
+                </div>
+
+                <div class="vitals-card">
+                    <div class="vitals-head">
+                        <div class="who">
+                            <div class="avatar" id="hv-avatar">–</div>
+                            <div>
+                                <div class="name" id="hv-name">Your Family's Vitals</div>
+                                <div class="sub" id="hv-sub">Sign in to see live data</div>
+                            </div>
+                        </div>
+                        <div class="live-pill" id="hv-live"><div class="d"></div> PREVIEW</div>
+                    </div>
+
+                    <div class="vital-row">
+                        <div class="vital-left">
+                            <div class="vital-ico ico-rose">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+                            </div>
+                            <div>
+                                <div class="vital-label">Blood Pressure</div>
+                                <div class="vital-sub">SYS / DIA · mmHg</div>
+                            </div>
+                        </div>
+                        <div class="vital-value">
+                            <div class="vital-num" id="hv-bp-num">–</div>
+                            <div class="vital-status status-muted" id="hv-bp-status">No data</div>
+                        </div>
+                    </div>
+
+                    <div class="vital-row">
+                        <div class="vital-left">
+                            <div class="vital-ico ico-teal">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69s-5.5 5.62-8.31 9.85A9 9 0 1 0 20.31 12.5C17.5 8.3 12 2.69 12 2.69Z"/></svg>
+                            </div>
+                            <div>
+                                <div class="vital-label">Blood Sugar</div>
+                                <div class="vital-sub">Fasting · mg/dl</div>
+                            </div>
+                        </div>
+                        <div class="vital-value">
+                            <div class="vital-num" id="hv-sugar-num">–</div>
+                            <div class="vital-status status-muted" id="hv-sugar-status">No data</div>
+                        </div>
+                    </div>
+
+                    <div class="vital-row">
+                        <div class="vital-left">
+                            <div class="vital-ico ico-amber">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+                            </div>
+                            <div>
+                                <div class="vital-label">Temperature</div>
+                                <div class="vital-sub">Body · °F</div>
+                            </div>
+                        </div>
+                        <div class="vital-value">
+                            <div class="vital-num" id="hv-temp-num">–</div>
+                            <div class="vital-status status-muted" id="hv-temp-status">No data</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="float-badge badge-2" id="hv-badge2">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                    <div class="ftext">
+                        <div class="ftitle" id="hv-badge2-title">0 Members</div>
+                        <div class="fsub">Family tracked</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════ FEATURES ═══════ -->
+    <section class="section reveal">
+        <div class="section-head">
+            <div class="eyebrow-sm">What We Track</div>
+            <h2 class="section-title">Three vitals. Complete clarity.</h2>
+            <p class="section-sub">
+                Every reading is logged with a timestamp, compared against
+                medical reference ranges, and instantly classified —
+                so you always know where things stand.
+            </p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></div>
+                <div class="card-ico" style="background:rgba(225,29,72,0.1);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+                </div>
+                <h3>Blood Pressure</h3>
+                <p>Log systolic, diastolic and pulse readings. Get instant Low / Normal / High classification on every entry.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></div>
+                <div class="card-ico" style="background:rgba(13,148,136,0.1);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69s-5.5 5.62-8.31 9.85A9 9 0 1 0 20.31 12.5C17.5 8.3 12 2.69 12 2.69Z"/></svg>
+                </div>
+                <h3>Blood Sugar</h3>
+                <p>Track Fasting and Post-Meal glucose. Distinguish Normal, Prediabetes and Diabetic ranges automatically.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></div>
+                <div class="card-ico" style="background:rgba(217,119,6,0.1);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+                </div>
+                <h3>Body Temperature</h3>
+                <p>Record temperature in °F and immediately see Normal, Hypothermia or Fever status.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></div>
+                <div class="card-ico" style="background:rgba(11,37,64,0.07);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#0b2540" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3>Family Members</h3>
+                <p>Add unlimited family members under one account and switch between profiles in a click.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></div>
+                <div class="card-ico" style="background:rgba(13,148,136,0.1);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 14l4-4 4 4 5-5"/></svg>
+                </div>
+                <h3>Date-Range Reports</h3>
+                <p>Pull a report between any two dates to spot trends and patterns across weeks or months.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></div>
+                <div class="card-ico" style="background:rgba(225,29,72,0.1);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                </div>
+                <h3>Secure by Design</h3>
+                <p>JWT-based authentication keeps every family's health records private and accessible only to them.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ STATS BAND ═══════ -->
+    <section class="stats-band reveal">
+        <div class="stats-inner">
+            <div class="stat-block">
+                <div class="stat-num">3<span>/3</span></div>
+                <div class="stat-label">Vitals Tracked</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-num"><span>∞</span></div>
+                <div class="stat-label">Family Members</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-num">24<span>/7</span></div>
+                <div class="stat-label">Access Anytime</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-num">100<span>%</span></div>
+                <div class="stat-label">Data Privacy</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ HOW IT WORKS ═══════ -->
+    <section class="section reveal">
+        <div class="section-head">
+            <div class="eyebrow-sm">How It Works</div>
+            <h2 class="section-title">Three steps to start tracking</h2>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <h4>Create your account</h4>
+                <p>Sign up in under a minute with just your name, mobile number and email.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <h4>Add family members</h4>
+                <p>Add each person you want to monitor — parents, spouse, children, anyone.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <h4>Log &amp; review readings</h4>
+                <p>Record BP, sugar and temperature, then view history and date-range reports anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ CTA ═══════ -->
+    <section class="cta-wrap reveal">
+        <div class="cta-card">
+            <div class="cta-icon-row">
+                <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg></div>
+                <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69s-5.5 5.62-8.31 9.85A9 9 0 1 0 20.31 12.5C17.5 8.3 12 2.69 12 2.69Z"/></svg></div>
+                <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></div>
+            </div>
+            <h2>Start monitoring your family's health today</h2>
+            <p>Free to use. No paperwork. Just clear, organized health records for everyone you care about.</p>
+            <div class="cta-btns">
+                <a href="user/register.html" class="btn btn-white btn-lg">Create Free Account</a>
+                <a href="admin/login.html" class="btn btn-outline-light btn-lg">Admin Portal</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ FOOTER ═══════ -->
+    <footer>
+        <div class="footer-logo">
+            <div class="mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </div>
+            <span>HMMS</span>
+        </div>
+        <div class="footer-copy">© 2024 Health Monitoring Management System. All rights reserved.</div>
+        <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="features.html">Features</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+    <script>
+        // ═══════ HERO VITALS CARD — real logged-in user data only ═══════
+        // No fabricated names/numbers are ever shown. If not logged in, or
+        // no data exists yet, the card stays in its honest "no data" state
+        // (see default HTML values above).
+        (function loadHeroVitals() {
+            const HV_API_BASE = 'http://localhost:8080/api';
+            const token = localStorage.getItem('hmms_token');
+            if (!token) return; // stay in default "sign in" placeholder state
+
+            const authHeaders = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token };
+
+            function initials(name) {
+                if (!name) return '–';
+                const parts = name.trim().split(/\s+/);
+                return ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || '–';
+            }
+
+            function bpStatus(sys, dia) {
+                if (sys <= 90 && dia <= 60) return { text: 'Low BP', cls: 'status-low' };
+                if (sys < 120 && dia < 80) return { text: 'Normal', cls: 'status-normal' };
+                if (sys < 140 && dia < 90) return { text: 'Elevated', cls: 'status-warn' };
+                return { text: 'High BP', cls: 'status-high' };
+            }
+
+            function sugarStatus(val, type) {
+                const limits = (type === 'FBS') ? [100, 125] : [140, 200];
+                if (val <= limits[0]) return { text: 'Normal', cls: 'status-normal' };
+                if (val <= limits[1]) return { text: 'Prediabetes', cls: 'status-warn' };
+                return { text: 'Diabetes', cls: 'status-high' };
+            }
+
+            function tempStatus(t) {
+                if (t < 97) return { text: 'Low Temp', cls: 'status-low' };
+                if (t <= 98.6) return { text: 'Normal', cls: 'status-normal' };
+                return { text: 'Fever', cls: 'status-high' };
+            }
+
+            async function get(path) {
+                const res = await fetch(HV_API_BASE + path, { headers: authHeaders });
+                if (!res.ok) throw new Error('Request failed: ' + path);
+                return res.json();
+            }
+
+            (async () => {
+                try {
+                    const members = await get('/user/members');
+                    if (!Array.isArray(members) || members.length === 0) return; // no members yet — keep placeholder
+
+                    document.getElementById('hv-badge2-title').textContent =
+                        members.length + (members.length === 1 ? ' Member' : ' Members');
+
+                    const primary = members[0];
+                    document.getElementById('hv-avatar').textContent = initials(primary.fullName);
+                    document.getElementById('hv-name').textContent = primary.fullName || 'Family Member';
+                    document.getElementById('hv-sub').textContent =
+                        (primary.relation || 'Member') + (primary.age ? (' · Age ' + primary.age) : '');
+                    document.getElementById('hv-live').innerHTML = '<div class="d"></div> LIVE';
+
+                    const [bpData, sugarData, tempData] = await Promise.allSettled([
+                        get('/user/bp/history/' + primary.id),
+                        get('/user/sugar/history/' + primary.id),
+                        get('/user/temperature/history/' + primary.id)
+                    ]);
+
+                    // Blood Pressure
+                    if (bpData.status === 'fulfilled' && bpData.value.records && bpData.value.records.length > 0) {
+                        const r = bpData.value.records[0];
+                        const st = bpStatus(r.sys, r.dia);
+                        document.getElementById('hv-bp-num').textContent = r.sys + '/' + r.dia;
+                        const el = document.getElementById('hv-bp-status');
+                        el.textContent = st.text;
+                        el.className = 'vital-status ' + st.cls;
+                    }
+
+                    // Blood Sugar
+                    if (sugarData.status === 'fulfilled' && sugarData.value.records && sugarData.value.records.length > 0) {
+                        const r = sugarData.value.records[0];
+                        const st = sugarStatus(r.bloodSugar, r.typeoftest);
+                        document.getElementById('hv-sugar-num').textContent = r.bloodSugar;
+                        const el = document.getElementById('hv-sugar-status');
+                        el.textContent = st.text;
+                        el.className = 'vital-status ' + st.cls;
+
+                        document.getElementById('hv-badge1-title').textContent = 'Sugar ' + st.text;
+                        document.getElementById('hv-badge1-sub').textContent = r.bloodSugar + ' mg/dl · ' + (r.typeoftest || 'FBS');
+                    }
+
+                    // Temperature
+                    if (tempData.status === 'fulfilled' && tempData.value.records && tempData.value.records.length > 0) {
+                        const r = tempData.value.records[0];
+                        const st = tempStatus(r.bodyTemperature);
+                        document.getElementById('hv-temp-num').textContent = r.bodyTemperature + '°';
+                        const el = document.getElementById('hv-temp-status');
+                        el.textContent = st.text;
+                        el.className = 'vital-status ' + st.cls;
+                    }
+                } catch (e) {
+                    // Any failure (expired token, server down, etc.) — silently keep
+                    // the honest placeholder state instead of showing fake data.
+                    console.warn('Hero vitals load skipped:', e.message);
+                }
+            })();
+        })();
+    </script>
+    <script src="js/nav.js"></script>
+</body>
+</html>

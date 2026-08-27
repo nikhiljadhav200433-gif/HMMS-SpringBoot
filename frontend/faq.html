@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - HMMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/shared.css">
+    <style>
+        .faq-wrap { max-width: 760px; margin: 0 auto; }
+
+        .faq-item {
+            border-bottom: 1px solid var(--line);
+        }
+        .faq-q {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 20px;
+            padding: 26px 4px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .faq-q h4 { font-size: 16px; font-weight: 600; color: var(--ink); letter-spacing: -0.2px; }
+        .faq-icon {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+        .faq-icon svg { width: 13px; height: 13px; color: var(--teal); transition: transform 0.3s ease; }
+
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+        .faq-a p {
+            color: var(--muted);
+            font-size: 14.5px;
+            line-height: 1.8;
+            padding: 0 4px 26px;
+            max-width: 620px;
+        }
+
+        .faq-item.open .faq-icon { background: var(--teal); border-color: var(--teal); }
+        .faq-item.open .faq-icon svg { color: white; transform: rotate(45deg); }
+
+        .faq-category {
+            font-size: 12px; font-weight: 700;
+            color: var(--teal-dark);
+            letter-spacing: 1.5px; text-transform: uppercase;
+            margin: 56px 0 8px;
+        }
+        .faq-category:first-child { margin-top: 0; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+            <span class="word">H<b>M</b>MS</span>
+        </a>
+        <div class="nav-center">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="features.html">Features</a>
+            <a href="faq.html" class="active">FAQ</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-links">
+            <a href="user/login.html" class="btn btn-ghost">Patient Login</a>
+            <a href="admin/login.html" class="btn btn-navy">Admin Portal</a>
+        </div>
+        <button class="nav-burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+    <div class="nav-mobile-menu" id="navMobileMenu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="features.html">Features</a>
+        <a href="faq.html" class="active">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-mobile-actions">
+            <a href="user/login.html" class="btn btn-ghost">Patient Login</a>
+            <a href="admin/login.html" class="btn btn-navy">Admin Portal</a>
+        </div>
+    </div>
+
+
+    <header class="page-header">
+        <div class="page-eyebrow">FAQ</div>
+        <h1>Questions, answered.</h1>
+        <p>Everything you need to know about using HMMS for your family.</p>
+    </header>
+
+    <section class="section reveal">
+        <div class="faq-wrap">
+
+            <div class="faq-category">Getting Started</div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    <h4>Is HMMS free to use?</h4>
+                    <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>
+                </div>
+                <div class="faq-a"><p>Yes. Creating an account and tracking your family's health data on HMMS is completely free.</p></div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    <h4>How many family members can I add?</h4>
+                    <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>
+                </div>
+                <div class="faq-a"><p>There's no limit. Add your parents, spouse, children, or anyone else you want to monitor — all under a single account.</p></div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    <h4>Do I need any medical knowledge to use it?</h4>
+                    <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>
+                </div>
+                <div class="faq-a"><p>No. Just enter the numbers from your BP monitor, glucometer, or thermometer. HMMS automatically classifies each reading as Normal, Low or High based on standard medical ranges.</p></div>
+            </div>
+
+            <div class="faq-category">Data & Privacy</div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    <h4>Who can see my family's health data?</h4>
+                    <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>
+                </div>
+                <div class="faq-a"><p>Only you. Each account is protected with secure, token-based authentication, and your data is never shared with or visible to other users.</p></div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    <h4>Can I delete a reading I entered by mistake?</h4>
+                    <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>
+                </div>
+                <div class="faq-a"><p>Yes. Every BP, sugar and temperature entry has a delete option in its history view, so incorrect entries are easy to remove.</p></div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    <h4>What does the Admin Portal do?</h4>
+                    <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>
+                </div>
+                <div class="faq-a"><p>The Admin Portal is for system administrators to manage registered users and update the medical reference ranges used to classify readings. Regular family accounts don't need it.</p></div>
+            </div>
+
+            <div class="faq-category">Using the Platform</div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    <h4>How do I generate a report for a doctor's visit?</h4>
+                    <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>
+                </div>
+                <div class="faq-a"><p>Go to the relevant Report page (BP, Sugar, or Temperature), select the family member and a date range, then click Search. You'll get every reading logged in that window.</p></div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    <h4>I forgot my password. What now?</h4>
+                    <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>
+                </div>
+                <div class="faq-a"><p>Use the "Forgot your password?" link on the login page. If you still need help, reach out through our Contact page.</p></div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="cta-wrap reveal">
+        <div class="cta-card">
+            <h2>Still have questions?</h2>
+            <p>Our team is happy to help with anything not covered here.</p>
+            <div class="cta-btns">
+                <a href="contact.html" class="btn btn-white btn-lg">Contact Us</a>
+                <a href="user/register.html" class="btn btn-outline-light btn-lg">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">
+            <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+            <span>HMMS</span>
+        </div>
+        <div class="footer-copy">© 2024 Health Monitoring Management System. All rights reserved.</div>
+        <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="features.html">Features</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFaq(el) {
+            const item = el.parentElement;
+            const answer = item.querySelector('.faq-a');
+            const isOpen = item.classList.contains('open');
+
+            document.querySelectorAll('.faq-item.open').forEach(openItem => {
+                if (openItem !== item) {
+                    openItem.classList.remove('open');
+                    openItem.querySelector('.faq-a').style.maxHeight = null;
+                }
+            });
+
+            if (isOpen) {
+                item.classList.remove('open');
+                answer.style.maxHeight = null;
+            } else {
+                item.classList.add('open');
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+            }
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+    <script src="js/nav.js"></script>
+</body>
+</html>

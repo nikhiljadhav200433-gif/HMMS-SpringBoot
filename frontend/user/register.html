@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMMS — Create Account</title>
+    <link rel="shortcut icon" href="assets/img/favicon.ico">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+<div class="auth-page">
+    <aside class="auth-brand">
+        <a href="../index.html" class="brand-logo">
+            <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <span class="word">H<b>M</b>MS</span>
+        </a>
+        <div class="brand-body">
+            <div class="brand-eyebrow">Free Registration</div>
+            <h1 class="brand-headline">Start Your<br><span>Health Journey</span></h1>
+            <p class="brand-sub">Join thousands of families monitoring their health. Free forever, no credit card needed.</p>
+            <div class="brand-features">
+                <div class="brand-feature">
+                    <div class="bf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                    <span class="bf-text">Free account, no hidden charges</span>
+                </div>
+                <div class="brand-feature">
+                    <div class="bf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+                    <span class="bf-text">Secure & private health data</span>
+                </div>
+                <div class="brand-feature">
+                    <div class="bf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+                    <span class="bf-text">Unlimited health tracking</span>
+                </div>
+            </div>
+        </div>
+        <div class="brand-footer">© 2024 HMMS. All rights reserved.</div>
+    </aside>
+
+    <main class="auth-form-panel">
+        <a href="../index.html" class="mobile-logo" style="display:none">
+            <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <span class="word">H<b>M</b>MS</span>
+        </a>
+        <div class="auth-card">
+            <div class="auth-card-header">
+                <a href="login.html" class="back-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back to Login</a>
+                <h1>Create Account</h1>
+                <p>Fill in the details below to get started</p>
+            </div>
+
+            <form class="auth-form" onsubmit="doRegister(event)">
+                <div class="form-field">
+                    <label for="fname">Full Name</label>
+                    <input type="text" id="fname" placeholder="e.g. Ramesh Sharma" required oninput="validateFullName()">
+                    <span class="field-error" id="fname-error"></span>
+                </div>
+                <div class="form-field">
+                    <label for="mobno">Mobile Number</label>
+                    <input type="text" id="mobno" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" required oninput="validateMobileNumber()" onblur="checkMobAvailability()">
+                    <span class="field-error" id="mob-error"></span>
+                </div>
+                <div class="form-field">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="you@example.com" required onblur="checkEmailAvailability()">
+                    <span class="field-error" id="email-error"></span>
+                </div>
+                <div class="form-field">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <input type="password" id="password" class="has-icon" placeholder="Minimum 6 characters" required>
+                        <button type="button" class="input-icon-btn" onclick="togglePwd('password',this)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="auth-alert error" id="reg-error"></div>
+                <div class="auth-alert success" id="reg-success"></div>
+
+                <button type="submit" class="btn-auth" id="submitBtn">
+                    <span class="spinner"></span>
+                    <span class="btn-label">Create Account</span>
+                </button>
+            </form>
+
+            <div class="auth-footer-link">Already have an account? <a href="login.html">Sign in</a></div>
+        </div>
+    </main>
+</div>
+<script src="../js/api.js"></script>
+<script>
+    function togglePwd(id,btn){const i=document.getElementById(id);i.type=i.type==='password'?'text':'password';btn.style.opacity=i.type==='text'?'1':'0.5';}
+
+    async function checkEmailAvailability(){
+        const email=document.getElementById('email').value.trim();
+        const span=document.getElementById('email-error');
+        if(!email)return;
+        try{const res=await fetch(`http://localhost:8080/api/auth/check-email?email=${encodeURIComponent(email)}`);
+        const data=await res.json();
+        span.className=data.available?'field-success':'field-error';
+        span.textContent=data.available?'✓ Email is available.':'✗ Email already registered.';}catch(e){}
+    }
+
+    async function checkMobAvailability(){
+        const mob=document.getElementById('mobno').value.trim();
+        const span=document.getElementById('mob-error');
+        if(!mob||mob.length!==10)return;
+        try{const res=await fetch(`http://localhost:8080/api/auth/check-mobile?mobile=${mob}`);
+        const data=await res.json();
+        span.className=data.available?'field-success':'field-error';
+        span.textContent=data.available?'✓ Mobile is available.':'✗ Mobile already registered.';}catch(e){}
+    }
+
+    async function doRegister(e){
+        e.preventDefault();
+        if(!validateFullName()||!validateMobileNumber())return;
+        const fullName=document.getElementById('fname').value.trim();
+        const mobileNumber=document.getElementById('mobno').value.trim();
+        const email=document.getElementById('email').value.trim();
+        const password=document.getElementById('password').value;
+        const btn=document.getElementById('submitBtn');
+        const errDiv=document.getElementById('reg-error');
+        const okDiv=document.getElementById('reg-success');
+        btn.disabled=true;btn.classList.add('loading');
+        errDiv.classList.remove('show');okDiv.classList.remove('show');
+        try{
+            const res=await fetch('http://localhost:8080/api/auth/user/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fullName,mobileNumber,email,password})});
+            const data=await res.json();
+            if(data.success){okDiv.textContent='Account created! Redirecting to login…';okDiv.classList.add('show');setTimeout(()=>window.location.href='login.html',2000);}
+            else{errDiv.textContent=data.message||'Registration failed.';errDiv.classList.add('show');}
+        }catch(err){errDiv.textContent='Server not reachable. Please check Spring Boot is running.';errDiv.classList.add('show');}
+        btn.disabled=false;btn.classList.remove('loading');
+    }
+
+    function validateFullName(){const i=document.getElementById('fname');const e=document.getElementById('fname-error');const v=i.value.trim();i.classList.remove('invalid');e.textContent='';if(!v)return false;if(!/^[A-Za-z ]+$/.test(v)){i.classList.add('invalid');e.textContent='Name can only contain letters and spaces.';return false;}return true;}
+    function validateMobileNumber(){const i=document.getElementById('mobno');const e=document.getElementById('mob-error');const v=i.value.trim();i.classList.remove('invalid');e.textContent='';if(!v)return false;if(!/^\d+$/.test(v)){i.classList.add('invalid');e.textContent='Only digits allowed.';return false;}if(v.length!==10){i.classList.add('invalid');e.textContent='Mobile number must be exactly 10 digits.';return false;}return true;}
+</script>
+</body>
+</html>

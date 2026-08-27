@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMMS - History of Body Temperature</title>
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="page-wrapper">
+            <div class="content">
+                <div class="row">
+                    <div class="col-sm-4"><h4 class="page-title">History of Body Temperature</h4></div>
+                    <div class="col-sm-8 text-right m-b-20">
+                        <a href="add-temparture.html" class="btn btn-primary btn-rounded float-right">
+                            <i class="fa fa-plus"></i> Add Temp
+                        </a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table id="temp-members-table" class="table table-border table-striped custom-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th><th>Name</th><th>Age</th>
+                                        <th>Weight</th><th>Gender</th><th>Relation</th>
+                                        <th class="text-right">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="members-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar-overlay" data-reff=""></div>
+    <script src="assets/js/jquery-3.2.1.min.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/jquery.slimscroll.js"></script>
+    <script src="assets/js/jquery.dataTables.min.js"></script>
+    <script src="assets/js/dataTables.bootstrap4.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/layout.js"></script>
+    <script>
+        injectUserLayout();
+        async function loadMembers() {
+            try {
+                const data = await apiGet('/user/members');
+                const tbody = document.getElementById('members-tbody');
+                if (!Array.isArray(data) || data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No members. <a href="add-member.html">Add one?</a></td></tr>';
+                    $('#temp-members-table').DataTable();
+                    return;
+                }
+                tbody.innerHTML = data.map((m, i) => `
+                    <tr>
+                        <td>${i+1}</td>
+                        <td><img width="28" height="28" src="assets/img/user.jpg"
+                            class="rounded-circle m-r-5" alt=""> ${m.fullName}</td>
+                        <td>${m.age}</td><td>${m.weight}</td>
+                        <td>${m.gender}</td><td>${m.relation}</td>
+                        <td class="text-right">
+                            <a href="view-temparturehistory.html?memberId=${m.id}" class="btn btn-sm btn-primary">
+                                <i class="fa fa-eye"></i> View
+                            </a>
+                        </td>
+                    </tr>`).join('');
+                $('#temp-members-table').DataTable();
+            } catch(e) { console.error(e); }
+        }
+        loadMembers();
+    </script>
+</body>
+</html>

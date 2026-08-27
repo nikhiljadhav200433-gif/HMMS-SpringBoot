@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <title>Health Monitoring Management System - Add Sugar Monitoring</title>
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/select2.min.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="page-wrapper">
+            <div class="content">
+                <div class="row"><div class="col-sm-12"><h4 class="page-title">Add Sugar Monitoring Details</h4></div></div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card-box">
+                            <h4 class="card-title">Add Sugar Monitoring Details</h4>
+                            <div id="msg-div"></div>
+                            <form onsubmit="doAddSugar(event)">
+                                <div class="form-group row">
+                                    <label class="col-form-label col-md-2">Family Member</label>
+                                    <div class="col-md-10">
+                                        <select name="member" id="member" class="form-control" required>
+                                            <option value="">Choose Family Member</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-form-label col-md-2">Type of Sugar Testing</label>
+                                    <div class="col-md-10">
+                                        <select name="tost" id="tost" required class="form-control">
+                                            <option value="">Choose Sugar Testing</option>
+                                            <option value="PPBS">Post Prandial Blood Sugar (PPBS)</option>
+                                            <option value="FBS">Fasting Blood Sugar (FBS)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-form-label col-md-2">Blood Sugar <small>mg/dl</small></label>
+                                    <div class="col-md-10">
+                                        <input type="number" class="form-control" name="bsugar" id="bsugar" required min="1" max="1000">
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-primary" id="submitBtn">Add</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar-overlay" data-reff=""></div>
+    <script src="assets/js/jquery-3.2.1.min.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/jquery.slimscroll.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/select2.min.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/layout.js"></script>
+    <script>
+        injectUserLayout();
+        async function loadMembers() {
+            const data = await apiGet('/user/members');
+            const sel = document.getElementById('member');
+            sel.innerHTML = '<option value="">Choose Family Member</option>';
+            if (Array.isArray(data)) data.forEach(m => {
+                sel.innerHTML += '<option value="' + m.id + '">' + m.fullName + '</option>';
+            });
+        }
+        loadMembers();
+        async function doAddSugar(e) {
+            e.preventDefault();
+            const memberId = document.getElementById('member').value;
+            const typeoftest = document.getElementById('tost').value;
+            const bloodSugar = document.getElementById('bsugar').value;
+            const btn = document.getElementById('submitBtn');
+            const msgDiv = document.getElementById('msg-div');
+            btn.disabled = true; btn.textContent = 'Adding...';
+            try {
+                const data = await apiPost('/user/sugar', { memberId, typeoftest, bloodSugar });
+                if (data.success) {
+                    msgDiv.innerHTML = '<div class="alert alert-success">' + data.message + '</div>';
+                    document.querySelector('form').reset();
+                    await loadMembers();
+                } else {
+                    msgDiv.innerHTML = '<div class="alert alert-danger">' + (data.message || 'Something went wrong.') + '</div>';
+                }
+            } catch (err) {
+                msgDiv.innerHTML = '<div class="alert alert-danger">' + (err.message || 'Server error.') + '</div>';
+            }
+            btn.disabled = false; btn.textContent = 'Add';
+        }
+    </script>
+</body>
+</html>

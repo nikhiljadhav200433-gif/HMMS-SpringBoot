@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - HMMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/shared.css">
+    <style>
+        .feature-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+            padding: 70px 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .feature-row:last-child { border-bottom: none; }
+        .feature-row.reverse .feature-text { order: 2; }
+        .feature-row.reverse .feature-visual { order: 1; }
+
+        .feature-tag {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 12px; font-weight: 700;
+            letter-spacing: 1px; text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .feature-text h3 {
+            font-family: 'Lora', serif;
+            font-size: 28px; font-weight: 600;
+            letter-spacing: -0.6px;
+            margin-bottom: 14px;
+            color: var(--ink);
+        }
+        .feature-text p { color: var(--muted); font-size: 15px; line-height: 1.8; margin-bottom: 20px; }
+
+        .feature-list { list-style: none; }
+        .feature-list li {
+            display: flex; align-items: flex-start; gap: 10px;
+            font-size: 14.5px; color: var(--navy); font-weight: 500;
+            margin-bottom: 12px;
+        }
+        .feature-list li svg { width: 18px; height: 18px; color: var(--teal); flex-shrink: 0; margin-top: 1px; }
+
+        .feature-visual {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 32px;
+            box-shadow: 0 24px 60px -20px rgba(11,37,64,0.15);
+        }
+        .mock-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .mock-row:last-child { border-bottom: none; }
+        .mock-left { display: flex; align-items: center; gap: 12px; }
+        .mock-ico { width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center; }
+        .mock-ico svg { width: 18px; height: 18px; }
+        .mock-label { font-size: 13px; font-weight: 600; color: var(--navy); }
+        .mock-sub { font-size: 11px; color: var(--muted); }
+        .mock-val { font-family: 'Lora', serif; font-size: 16px; font-weight: 600; }
+        .mock-badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 100px; display: inline-block; margin-top: 3px; }
+
+        @media (max-width: 900px) {
+            .feature-row, .feature-row.reverse { grid-template-columns: 1fr; }
+            .feature-row.reverse .feature-text { order: 1; }
+            .feature-row.reverse .feature-visual { order: 2; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+            <span class="word">H<b>M</b>MS</span>
+        </a>
+        <div class="nav-center">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="features.html" class="active">Features</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-links">
+            <a href="user/login.html" class="btn btn-ghost">Patient Login</a>
+            <a href="admin/login.html" class="btn btn-navy">Admin Portal</a>
+        </div>
+        <button class="nav-burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+    <div class="nav-mobile-menu" id="navMobileMenu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="features.html" class="active">Features</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-mobile-actions">
+            <a href="user/login.html" class="btn btn-ghost">Patient Login</a>
+            <a href="admin/login.html" class="btn btn-navy">Admin Portal</a>
+        </div>
+    </div>
+
+
+    <header class="page-header">
+        <div class="page-eyebrow">Features</div>
+        <h1>Everything you need to track family health.</h1>
+        <p>From blood pressure to date-range reports — every feature is built to make health tracking effortless.</p>
+    </header>
+
+    <section class="section reveal">
+
+        <div class="feature-row">
+            <div class="feature-text">
+                <div class="feature-tag" style="color:var(--rose);">Blood Pressure Monitoring</div>
+                <h3>Know your numbers, instantly classified</h3>
+                <p>Log systolic, diastolic and pulse readings for any family member in seconds. Every entry is automatically compared against medical reference ranges.</p>
+                <ul class="feature-list">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Instant Low / Normal / High / Little High status</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Full history per family member</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Date-range reports for trend spotting</li>
+                </ul>
+            </div>
+            <div class="feature-visual">
+                <div class="mock-row">
+                    <div class="mock-left">
+                        <div class="mock-ico" style="background:rgba(225,29,72,0.1);"><svg viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg></div>
+                        <div><div class="mock-label">Ramesh Patil</div><div class="mock-sub">Today, 9:14 AM</div></div>
+                    </div>
+                    <div style="text-align:right;"><div class="mock-val">120/80</div><div class="mock-badge" style="background:rgba(13,148,136,0.12);color:var(--teal-dark);">Normal</div></div>
+                </div>
+                <div class="mock-row">
+                    <div class="mock-left">
+                        <div class="mock-ico" style="background:rgba(225,29,72,0.1);"><svg viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg></div>
+                        <div><div class="mock-label">Sunita Patil</div><div class="mock-sub">Yesterday, 8:30 PM</div></div>
+                    </div>
+                    <div style="text-align:right;"><div class="mock-val">142/92</div><div class="mock-badge" style="background:rgba(225,29,72,0.12);color:var(--rose);">High BP</div></div>
+                </div>
+                <div class="mock-row">
+                    <div class="mock-left">
+                        <div class="mock-ico" style="background:rgba(225,29,72,0.1);"><svg viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg></div>
+                        <div><div class="mock-label">Aarav Patil</div><div class="mock-sub">2 days ago</div></div>
+                    </div>
+                    <div style="text-align:right;"><div class="mock-val">110/72</div><div class="mock-badge" style="background:rgba(13,148,136,0.12);color:var(--teal-dark);">Normal</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="feature-row reverse">
+            <div class="feature-text">
+                <div class="feature-tag" style="color:var(--teal-dark);">Blood Sugar Tracking</div>
+                <h3>Fasting and post-meal, both covered</h3>
+                <p>Switch between Fasting Blood Sugar and Post Prandial readings. HMMS applies the correct medical range for each test type automatically.</p>
+                <ul class="feature-list">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Normal / Prediabetes / Diabetes classification</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Separate FBS and PPBS tracking</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> One-tap delete for incorrect entries</li>
+                </ul>
+            </div>
+            <div class="feature-visual">
+                <div class="mock-row">
+                    <div class="mock-left">
+                        <div class="mock-ico" style="background:rgba(13,148,136,0.1);"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69s-5.5 5.62-8.31 9.85A9 9 0 1 0 20.31 12.5C17.5 8.3 12 2.69 12 2.69Z"/></svg></div>
+                        <div><div class="mock-label">Fasting (FBS)</div><div class="mock-sub">Today, 7:00 AM</div></div>
+                    </div>
+                    <div style="text-align:right;"><div class="mock-val">95</div><div class="mock-badge" style="background:rgba(13,148,136,0.12);color:var(--teal-dark);">Normal</div></div>
+                </div>
+                <div class="mock-row">
+                    <div class="mock-left">
+                        <div class="mock-ico" style="background:rgba(13,148,136,0.1);"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69s-5.5 5.62-8.31 9.85A9 9 0 1 0 20.31 12.5C17.5 8.3 12 2.69 12 2.69Z"/></svg></div>
+                        <div><div class="mock-label">Post Meal (PPBS)</div><div class="mock-sub">Today, 2:15 PM</div></div>
+                    </div>
+                    <div style="text-align:right;"><div class="mock-val">158</div><div class="mock-badge" style="background:rgba(217,119,6,0.12);color:var(--amber);">Prediabetes</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="feature-row">
+            <div class="feature-text">
+                <div class="feature-tag" style="color:var(--amber);">Temperature & Family Profiles</div>
+                <h3>Unlimited members, one dashboard</h3>
+                <p>Add every family member under your account and track body temperature, fevers and recovery — alongside their BP and sugar history.</p>
+                <ul class="feature-list">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Normal / Low / Fever status in °F</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Add, edit or remove members anytime</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Each member's data kept fully separate</li>
+                </ul>
+            </div>
+            <div class="feature-visual">
+                <div class="mock-row">
+                    <div class="mock-left">
+                        <div class="mock-ico" style="background:rgba(217,119,6,0.1);"><svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></div>
+                        <div><div class="mock-label">Aarav Patil</div><div class="mock-sub">Today, 6:45 PM</div></div>
+                    </div>
+                    <div style="text-align:right;"><div class="mock-val">101.2°</div><div class="mock-badge" style="background:rgba(225,29,72,0.12);color:var(--rose);">Fever</div></div>
+                </div>
+                <div class="mock-row">
+                    <div class="mock-left">
+                        <div class="mock-ico" style="background:rgba(217,119,6,0.1);"><svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></div>
+                        <div><div class="mock-label">Ramesh Patil</div><div class="mock-sub">Today, 9:00 AM</div></div>
+                    </div>
+                    <div style="text-align:right;"><div class="mock-val">98.4°</div><div class="mock-badge" style="background:rgba(13,148,136,0.12);color:var(--teal-dark);">Normal</div></div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="cta-wrap reveal">
+        <div class="cta-card">
+            <h2>See it in action</h2>
+            <p>Create your free account and start logging your family's vitals in under two minutes.</p>
+            <div class="cta-btns">
+                <a href="user/register.html" class="btn btn-white btn-lg">Create Free Account</a>
+                <a href="faq.html" class="btn btn-outline-light btn-lg">Read FAQ</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">
+            <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+            <span>HMMS</span>
+        </div>
+        <div class="footer-copy">© 2024 Health Monitoring Management System. All rights reserved.</div>
+        <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="features.html">Features</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+    <script src="js/nav.js"></script>
+</body>
+</html>

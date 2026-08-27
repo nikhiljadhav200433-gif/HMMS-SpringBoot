@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMMS Admin - Dashboard</title>
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="main-wrapper">
+    <div class="page-wrapper">
+        <div class="content">
+
+            <!-- Welcome banner -->
+            <div class="row mb-3">
+                <div class="col-12">
+                    <div style="background:linear-gradient(120deg,#0b2540 60%,#0d9488);border-radius:16px;padding:28px 32px;color:#fff;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+                        <div>
+                            <p style="margin:0;font-size:13px;opacity:.7;font-weight:600;letter-spacing:.5px;text-transform:uppercase;">Admin Portal</p>
+                            <h2 id="welcome-msg" style="margin:6px 0 4px;font-size:22px;font-weight:800;color:#fff;"></h2>
+                            <p style="margin:0;font-size:14px;opacity:.75;">Manage users, configure health ranges and oversee all records.</p>
+                        </div>
+                        <a href="view-reg-users.html" class="btn" style="background:#fff!important;color:#0b2540!important;border:none!important;font-weight:700;border-radius:10px!important;padding:10px 22px;">
+                            <i class="fa fa-users"></i> View Users
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stat cards -->
+            <div class="row">
+                <div class="col-xl-3 col-md-6 col-sm-6 col-12">
+                    <div class="dash-widget">
+                        <span class="dash-widget-bg1"><i class="fa fa-users"></i></span>
+                        <div class="dash-widget-info text-right">
+                            <h3 id="stat-users">-</h3>
+                            <span class="widget-title1">Registered Users</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6 col-sm-6 col-12">
+                    <div class="dash-widget">
+                        <span class="dash-widget-bg2"><i class="fa fa-user-o"></i></span>
+                        <div class="dash-widget-info text-right">
+                            <h3 id="stat-members">-</h3>
+                            <span class="widget-title2">Total Members</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6 col-sm-6 col-12">
+                    <div class="dash-widget">
+                        <span class="dash-widget-bg3"><i class="fa fa-heartbeat"></i></span>
+                        <div class="dash-widget-info text-right">
+                            <h3 id="stat-bp">-</h3>
+                            <span class="widget-title3">BP Records</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6 col-sm-6 col-12">
+                    <div class="dash-widget">
+                        <span class="dash-widget-bg4"><i class="fa fa-tint"></i></span>
+                        <div class="dash-widget-info text-right">
+                            <h3 id="stat-sugar">-</h3>
+                            <span class="widget-title4">Sugar Records</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick actions + Recent users -->
+            <div class="row">
+                <div class="col-md-4 col-12">
+                    <div class="card-box" style="height:100%">
+                        <h4 class="card-title"><i class="fa fa-bolt" style="color:#0d9488;margin-right:8px"></i>Quick Actions</h4>
+                        <div style="display:flex;flex-direction:column;gap:10px;">
+                            <a href="manage-range.html" style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#f6f8fa;border-radius:10px;text-decoration:none;color:#0a1929;font-weight:600;font-size:14px;transition:all .2s;" onmouseover="this.style.background='#ecfdf5';this.style.color='#0d9488'" onmouseout="this.style.background='#f6f8fa';this.style.color='#0a1929'">
+                                <span style="width:36px;height:36px;background:#0d9488;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa fa-sliders" style="color:#fff"></i></span>
+                                Manage Testing Ranges
+                            </a>
+                            <a href="view-reg-users.html" style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#f6f8fa;border-radius:10px;text-decoration:none;color:#0a1929;font-weight:600;font-size:14px;transition:all .2s;" onmouseover="this.style.background='#eff6ff';this.style.color='#0b2540'" onmouseout="this.style.background='#f6f8fa';this.style.color='#0a1929'">
+                                <span style="width:36px;height:36px;background:#0b2540;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa fa-users" style="color:#fff"></i></span>
+                                View All Users
+                            </a>
+                            <a href="betdates-bpreports.html" style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#f6f8fa;border-radius:10px;text-decoration:none;color:#0a1929;font-weight:600;font-size:14px;transition:all .2s;" onmouseover="this.style.background='#f5f3ff';this.style.color='#7c3aed'" onmouseout="this.style.background='#f6f8fa';this.style.color='#0a1929'">
+                                <span style="width:36px;height:36px;background:#7c3aed;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa fa-heartbeat" style="color:#fff"></i></span>
+                                BP Reports
+                            </a>
+                            <a href="betdates-sugarreports.html" style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#f6f8fa;border-radius:10px;text-decoration:none;color:#0a1929;font-weight:600;font-size:14px;transition:all .2s;" onmouseover="this.style.background='#fff7ed';this.style.color='#ea580c'" onmouseout="this.style.background='#f6f8fa';this.style.color='#0a1929'">
+                                <span style="width:36px;height:36px;background:#ea580c;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa fa-tint" style="color:#fff"></i></span>
+                                Sugar Reports
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent registered users -->
+                <div class="col-md-8 col-12">
+                    <div class="card-box" style="height:100%">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                            <h4 class="card-title" style="margin:0"><i class="fa fa-users" style="color:#0d9488;margin-right:8px"></i>Recent Registered Users</h4>
+                            <a href="view-reg-users.html" style="font-size:13px;font-weight:600;color:#0d9488;text-decoration:none;">View All →</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Full Name</th>
+                                        <th>Email</th>
+                                        <th>Mobile</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-users-tbody">
+                                    <tr><td colspan="4" style="text-align:center;color:#94a3b8;padding:20px">Loading…</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="sidebar-overlay" data-reff=""></div>
+
+<script src="assets/js/jquery-3.2.1.min.js"></script>
+<script src="assets/js/popper.min.js"></script>
+<script src="assets/js/bootstrap.min.js"></script>
+<script src="assets/js/jquery.slimscroll.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/layout.js"></script>
+<script>
+    injectAdminLayout();
+
+    const adminName = localStorage.getItem('hmms_admin_name') || 'Admin';
+    document.getElementById('welcome-msg').textContent = 'Welcome back, ' + adminName + '!';
+
+    async function loadStats() {
+        try {
+            const data = await apiGet('/admin/dashboard/stats', adminAuthHeaders());
+            document.getElementById('stat-users').textContent   = data.totalUsers   ?? 0;
+            document.getElementById('stat-members').textContent = data.totalMembers ?? 0;
+            document.getElementById('stat-bp').textContent      = data.totalBp      ?? 0;
+            document.getElementById('stat-sugar').textContent   = data.totalSugar   ?? 0;
+        } catch(e) {
+            ['stat-users','stat-members','stat-bp','stat-sugar']
+                .forEach(id => document.getElementById(id).textContent = '0');
+        }
+    }
+
+    async function loadRecentUsers() {
+        const tbody = document.getElementById('recent-users-tbody');
+        try {
+            const users = await apiGet('/admin/users', adminAuthHeaders());
+            if (!Array.isArray(users) || users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#94a3b8">No users registered yet.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = users.slice(0, 5).map((u, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td><img src="assets/img/user.jpg" width="26" height="26" class="rounded-circle" style="margin-right:8px"> ${u.fullName || u.name || '-'}</td>
+                    <td>${u.email || '-'}</td>
+                    <td>${u.mobileNumber || u.mobile || '-'}</td>
+                </tr>`).join('');
+        } catch(e) {
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#94a3b8">Could not load users.</td></tr>';
+        }
+    }
+
+    loadStats();
+    loadRecentUsers();
+</script>
+</body>
+</html>

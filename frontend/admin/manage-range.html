@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMMS Admin - Manage Testing Range</title>
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="page-wrapper">
+            <div class="content">
+                <div class="row"><div class="col-sm-4"><h4 class="page-title">Manage Testing Range</h4></div></div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table id="range-table" class="table table-border table-striped custom-table mb-0">
+                                <thead>
+                                    <tr><th>#</th><th>Test Name</th><th>Description</th><th class="text-right">Action</th></tr>
+                                </thead>
+                                <tbody id="range-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar-overlay" data-reff=""></div>
+    <script src="assets/js/jquery-3.2.1.min.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/jquery.slimscroll.js"></script>
+    <script src="assets/js/jquery.dataTables.min.js"></script>
+    <script src="assets/js/dataTables.bootstrap4.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/layout.js"></script>
+    <script>
+        injectAdminLayout();
+        async function loadRanges() {
+            try {
+                const data = await apiGet('/admin/ranges', adminAuthHeaders());
+                const tbody = document.getElementById('range-tbody');
+                if (!Array.isArray(data) || data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">No ranges found.</td></tr>';
+                    $('#range-table').DataTable();
+                    return;
+                }
+                tbody.innerHTML = data.map((r, i) => `
+                    <tr>
+                        <td>${i+1}</td>
+                        <td>${r.testName}</td>
+                        <td>${r.description}</td>
+                        <td class="text-right">
+                            <a href="edit-range.html?id=${r.id}" class="btn btn-sm btn-warning">
+                                <i class="fa fa-pencil"></i> Edit
+                            </a>
+                        </td>
+                    </tr>`).join('');
+                $('#range-table').DataTable();
+            } catch (e) {
+                console.error(e);
+            }
+        }
+        loadRanges();
+    </script>
+</body>
+</html>

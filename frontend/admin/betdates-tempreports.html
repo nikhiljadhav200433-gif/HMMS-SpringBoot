@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMMS Admin - Temperature Date Range Report</title>
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="page-wrapper">
+            <div class="content">
+                <div class="row"><div class="col-sm-12"><h4 class="page-title">Body Temperature Reports</h4></div></div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card-box">
+                            <form id="filter-form" class="form-inline">
+                                <div class="form-group mr-3 mb-2">
+                                    <label class="mr-2">Member</label>
+                                    <select id="f-member" class="form-control">
+                                        <option value="">All Members</option>
+                                    </select>
+                                </div>
+                                <div class="form-group mr-3 mb-2">
+                                    <label class="mr-2">From</label>
+                                    <input type="date" id="f-from" class="form-control">
+                                </div>
+                                <div class="form-group mr-3 mb-2">
+                                    <label class="mr-2">To</label>
+                                    <input type="date" id="f-to" class="form-control">
+                                </div>
+                                <button type="submit" class="btn btn-primary mb-2 mr-2">
+                                    <i class="fa fa-filter"></i> Filter
+                                </button>
+                                <button type="button" id="reset-btn" class="btn btn-secondary mb-2">
+                                    <i class="fa fa-times"></i> Reset
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table id="temp-table" class="table table-border table-striped custom-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Member Name</th>
+                                        <th>Body Temperature</th>
+                                        <th>Date &amp; Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="temp-tbody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar-overlay" data-reff=""></div>
+    <script src="assets/js/jquery-3.2.1.min.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/jquery.slimscroll.js"></script>
+    <script src="assets/js/jquery.dataTables.min.js"></script>
+    <script src="assets/js/dataTables.bootstrap4.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/layout.js"></script>
+    <script>
+        injectAdminLayout();
+        requireAdminLogin();
+
+        let tempDataTable = null;
+
+        async function loadMembers() {
+            try {
+                const members = await apiGet('/admin/members', adminAuthHeaders());
+                const sel = document.getElementById('f-member');
+                if (Array.isArray(members)) {
+                    members.forEach(m => {
+                        const opt = document.createElement('option');
+                        opt.value = m.id;
+                        opt.textContent = m.fullName + (m.relation ? ' (' + m.relation + ')' : '');
+                        sel.appendChild(opt);
+                    });
+                }
+            } catch (e) {
+                console.error('Load members error:', e);
+            }
+        }
+
+        function buildQuery() {
+            const memberId = document.getElementById('f-member').value;
+            const fromDate = document.getElementById('f-from').value;
+            const toDate = document.getElementById('f-to').value;
+            const params = new URLSearchParams();
+            if (memberId) params.set('memberId', memberId);
+            if (fromDate) params.set('fromDate', fromDate);
+            if (toDate) params.set('toDate', toDate);
+            const qs = params.toString();
+            return qs ? ('?' + qs) : '';
+        }
+
+        async function loadTempReports() {
+            const tbody = document.getElementById('temp-tbody');
+            try {
+                const data = await apiGet('/admin/reports/temp' + buildQuery(), adminAuthHeaders());
+
+                if (tempDataTable) {
+                    tempDataTable.destroy();
+                    tempDataTable = null;
+                }
+
+                if (!Array.isArray(data) || data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">No Temperature records found.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = data.map((r, i) => `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td>${r.memberName || '-'}</td>
+                        <td>${r.bodyTemperature != null ? r.bodyTemperature : '-'}</td>
+                        <td>${formatDate(r.enterDate)}</td>
+                    </tr>`).join('');
+
+                tempDataTable = $('#temp-table').DataTable();
+            } catch (e) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:red;">Error loading Temperature reports. Check console.</td></tr>';
+                console.error('Load Temperature reports error:', e);
+            }
+        }
+
+        document.getElementById('filter-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            loadTempReports();
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', function () {
+            document.getElementById('f-member').value = '';
+            document.getElementById('f-from').value = '';
+            document.getElementById('f-to').value = '';
+            loadTempReports();
+        });
+
+        loadMembers();
+        loadTempReports();
+    </script>
+</body>
+</html>
