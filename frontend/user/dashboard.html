@@ -147,7 +147,7 @@
 
         // Load ranges
         try {
-            const ranges = await apiGet('/admin/ranges', authHeaders());
+            const ranges = await apiGet('/user/ranges');
             const tbody = document.getElementById('range-table-body');
             if (!Array.isArray(ranges) || ranges.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="2" style="text-align:center;color:#94a3b8">No ranges configured yet.</td></tr>';

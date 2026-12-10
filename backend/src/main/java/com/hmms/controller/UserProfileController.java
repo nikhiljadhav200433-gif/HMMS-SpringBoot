@@ -1,6 +1,7 @@
 package com.hmms.controller;
 
 import com.hmms.model.User;
+import com.hmms.repository.RangeRepository;
 import com.hmms.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +18,7 @@ import java.util.Optional;
 public class UserProfileController {
 
     @Autowired private UserRepository userRepo;
+    @Autowired private RangeRepository rangeRepo;
     @Autowired private PasswordEncoder passwordEncoder;
 
     private Long getUserId(Authentication auth) {
@@ -44,6 +46,13 @@ public class UserProfileController {
         if (body.containsKey("mobileNumber")) user.setMobileNumber(Long.parseLong(body.get("mobileNumber")));
         userRepo.save(user);
         return ResponseEntity.ok(Map.of("success", true, "message", "Profile updated successfully"));
+    }
+
+    // Read-only view of the health testing ranges for logged-in users.
+    // Editing ranges stays under /api/admin/ranges (admin only).
+    @GetMapping("/ranges")
+    public ResponseEntity<?> getRanges() {
+        return ResponseEntity.ok(rangeRepo.findAll());
     }
 
     @PutMapping("/change-password")
