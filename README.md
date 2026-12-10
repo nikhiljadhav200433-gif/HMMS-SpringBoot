@@ -87,7 +87,9 @@ On first run, it prints:
 
 ### Step 4 — Open Frontend
 
-Since it's static HTML, open directly in browser:
+The backend also serves the frontend, so simply open **http://localhost:8080/**
+
+Or open the static files directly:
 
 **Option A — Direct file open:**
 ```
@@ -97,6 +99,59 @@ Open: frontend/index.html
 **Option B — Live Server (VS Code):**
 1. Install "Live Server" extension
 2. Right-click `index.html` → "Open with Live Server"
+
+---
+
+## 🚀 Deploy Live (Railway — recommended)
+
+The app is a single service: Spring Boot serves both the API (`/api/...`) and
+the frontend pages (`/`, `/user/...`, `/admin/...`), built with the `Dockerfile`
+at the repo root. It only needs a MySQL database.
+
+1. Sign in at **https://railway.com** with GitHub.
+2. **New Project → Deploy from GitHub repo →** pick `HMMS-SpringBoot`.
+   Railway detects the `Dockerfile` and builds it.
+3. In the same project: **+ New → Database → MySQL**.
+4. Open the app service → **Variables** and add:
+
+   | Variable | Value |
+   |---|---|
+   | `MYSQLHOST` | `${{MySQL.MYSQLHOST}}` |
+   | `MYSQLPORT` | `${{MySQL.MYSQLPORT}}` |
+   | `MYSQLDATABASE` | `${{MySQL.MYSQLDATABASE}}` |
+   | `MYSQLUSER` | `${{MySQL.MYSQLUSER}}` |
+   | `MYSQLPASSWORD` | `${{MySQL.MYSQLPASSWORD}}` |
+   | `JWT_SECRET` | any long random string (40+ characters) |
+   | `ADMIN_PASSWORD` | the admin password you want |
+
+5. App service → **Settings → Networking → Generate Domain**.
+6. Open the generated URL — the site is live. Admin login: `admin` / your `ADMIN_PASSWORD`.
+
+Tables, the admin account and the default health ranges are created
+automatically on first start — no SQL import needed.
+
+### Any other host (Render, VPS, etc.)
+
+Build and run the Docker image, giving it a MySQL database:
+
+```bash
+docker build -t hmms .
+docker run -p 8080:8080 \
+  -e DB_URL="jdbc:mysql://HOST:3306/hmmsdb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true" \
+  -e DB_USERNAME=... -e DB_PASSWORD=... \
+  -e JWT_SECRET=... -e ADMIN_PASSWORD=... hmms
+```
+
+### Environment variables
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `PORT` | 8080 | HTTP port |
+| `DB_URL` | built from `MYSQLHOST`/`MYSQLPORT`/`MYSQLDATABASE` (localhost:3306/hmmsdb) | JDBC URL |
+| `DB_USERNAME` / `DB_PASSWORD` | `MYSQLUSER`/`MYSQLPASSWORD`, else root / 1234 | DB login |
+| `JWT_SECRET` | built-in dev key | **Set this in production** |
+| `ADMIN_PASSWORD` | admin123 | Password for the admin created on first start |
+| `SHOW_SQL` | false | Log SQL queries |
 
 ---
 
