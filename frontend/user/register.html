@@ -95,7 +95,7 @@
         const email=document.getElementById('email').value.trim();
         const span=document.getElementById('email-error');
         if(!email)return;
-        try{const res=await fetch(`http://localhost:8080/api/auth/check-email?email=${encodeURIComponent(email)}`);
+        try{const res=await fetch(`${API_BASE}/auth/check-email?email=${encodeURIComponent(email)}`);
         const data=await res.json();
         span.className=data.available?'field-success':'field-error';
         span.textContent=data.available?'✓ Email is available.':'✗ Email already registered.';}catch(e){}
@@ -105,7 +105,7 @@
         const mob=document.getElementById('mobno').value.trim();
         const span=document.getElementById('mob-error');
         if(!mob||mob.length!==10)return;
-        try{const res=await fetch(`http://localhost:8080/api/auth/check-mobile?mobile=${mob}`);
+        try{const res=await fetch(`${API_BASE}/auth/check-mobile?mobile=${mob}`);
         const data=await res.json();
         span.className=data.available?'field-success':'field-error';
         span.textContent=data.available?'✓ Mobile is available.':'✗ Mobile already registered.';}catch(e){}
@@ -124,7 +124,7 @@
         btn.disabled=true;btn.classList.add('loading');
         errDiv.classList.remove('show');okDiv.classList.remove('show');
         try{
-            const res=await fetch('http://localhost:8080/api/auth/user/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fullName,mobileNumber,email,password})});
+            const res=await fetch(API_BASE+'/auth/user/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fullName,mobileNumber,email,password})});
             const data=await res.json();
             if(data.success){okDiv.textContent='Account created! Redirecting to login…';okDiv.classList.add('show');setTimeout(()=>window.location.href='login.html',2000);}
             else{errDiv.textContent=data.message||'Registration failed.';errDiv.classList.add('show');}

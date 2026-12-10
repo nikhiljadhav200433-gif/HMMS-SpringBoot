@@ -952,7 +952,9 @@
         // no data exists yet, the card stays in its honest "no data" state
         // (see default HTML values above).
         (function loadHeroVitals() {
-            const HV_API_BASE = 'http://localhost:8080/api';
+            const HV_API_BASE = (location.protocol === 'file:' ||
+                ((location.hostname === 'localhost' || location.hostname === '127.0.0.1') && location.port !== '8080'))
+                ? 'http://localhost:8080/api' : '/api';
             const token = localStorage.getItem('hmms_token');
             if (!token) return; // stay in default "sign in" placeholder state
 

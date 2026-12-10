@@ -3,7 +3,14 @@
 // All frontend pages use this file for API calls
 // =============================================
 
-const API_BASE = 'http://localhost:8080/api';
+// When the pages are served by the Spring Boot app itself (local :8080 or a live
+// deployment) the API is on the same origin, so a relative path works anywhere.
+// When opened as a file or from another local dev server (e.g. VS Code Live
+// Server), fall back to the local backend on port 8080.
+const API_BASE = (location.protocol === 'file:' ||
+    ((location.hostname === 'localhost' || location.hostname === '127.0.0.1') && location.port !== '8080'))
+    ? 'http://localhost:8080/api'
+    : '/api';
 
 // ---- Auth helpers ----
 function getToken() { return localStorage.getItem('hmms_token'); }
