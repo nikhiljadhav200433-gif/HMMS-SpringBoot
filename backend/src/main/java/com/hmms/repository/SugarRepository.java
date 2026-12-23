@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public interface SugarRepository extends JpaRepository<BloodSugar, Long> {
+    long countByMemberIdIn(List<Long> memberIds);
     List<BloodSugar> findByMemberIdOrderByEnterDateDesc(Long memberId);
 
     @Query("SELECT s FROM BloodSugar s WHERE s.memberId = :mid AND s.enterDate BETWEEN :from AND :to ORDER BY s.enterDate DESC")

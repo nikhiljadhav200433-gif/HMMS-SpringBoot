@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public interface TempRepository extends JpaRepository<BodyTemperature, Long> {
+    long countByMemberIdIn(List<Long> memberIds);
     List<BodyTemperature> findByMemberIdOrderByEnterDateDesc(Long memberId);
 
     @Query("SELECT t FROM BodyTemperature t WHERE t.memberId = :mid AND t.enterDate BETWEEN :from AND :to ORDER BY t.enterDate DESC")

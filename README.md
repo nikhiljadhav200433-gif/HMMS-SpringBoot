@@ -149,6 +149,7 @@ Render's free plan sleeps after 15 idle minutes, so the next visit takes a minut
 ### User (JWT Required — ROLE_USER)
 | Method | URL | Description |
 |--------|-----|-------------|
+| GET | /api/user/dashboard | Own counts + test ranges |
 | GET | /api/user/profile | Get profile |
 | PUT | /api/user/profile | Update profile |
 | PUT | /api/user/change-password | Change password |

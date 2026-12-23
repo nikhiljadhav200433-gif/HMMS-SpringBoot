@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public interface BpRepository extends JpaRepository<BloodPressure, Long> {
+    long countByMemberIdIn(List<Long> memberIds);
     List<BloodPressure> findByMemberIdOrderByEnterDateDesc(Long memberId);
 
     @Query("SELECT b FROM BloodPressure b WHERE b.memberId = :mid AND b.enterDate BETWEEN :from AND :to ORDER BY b.enterDate DESC")

@@ -138,49 +138,26 @@
         'Welcome back, ' + (getFullName() || 'User') + '!';
 
     async function loadDashboard() {
-        // Load members count
+        const tbody = document.getElementById('range-table-body');
         try {
-            const members = await apiGet('/user/members');
-            document.getElementById('stat-members').textContent =
-                Array.isArray(members) ? members.length : 0;
-        } catch(e) { document.getElementById('stat-members').textContent = '0'; }
+            const data = await apiGet('/user/dashboard');
+            document.getElementById('stat-members').textContent = data.totalMembers;
+            document.getElementById('stat-bp').textContent = data.totalBp;
+            document.getElementById('stat-sugar').textContent = data.totalSugar;
+            document.getElementById('stat-temp').textContent = data.totalTemp;
 
-        // Load ranges
-        try {
-            const ranges = await apiGet('/admin/ranges', authHeaders());
-            const tbody = document.getElementById('range-table-body');
-            if (!Array.isArray(ranges) || ranges.length === 0) {
+            if (data.ranges.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="2" style="text-align:center;color:#94a3b8">No ranges configured yet.</td></tr>';
             } else {
-                tbody.innerHTML = ranges.map(r =>
+                tbody.innerHTML = data.ranges.map(r =>
                     `<tr><td><strong>${r.testName || ''}</strong></td><td>${r.description || ''}</td></tr>`
                 ).join('');
             }
         } catch(e) {
-            document.getElementById('range-table-body').innerHTML =
-                '<tr><td colspan="2" style="text-align:center;color:#94a3b8">Could not load ranges.</td></tr>';
+            ['stat-members', 'stat-bp', 'stat-sugar', 'stat-temp'].forEach(id =>
+                document.getElementById(id).textContent = '-');
+            tbody.innerHTML = '<tr><td colspan="2" style="text-align:center;color:#94a3b8">Could not load dashboard data.</td></tr>';
         }
-
-        // Load BP count
-        try {
-            const bp = await apiGet('/user/bp');
-            document.getElementById('stat-bp').textContent =
-                Array.isArray(bp) ? bp.length : 0;
-        } catch(e) { document.getElementById('stat-bp').textContent = '0'; }
-
-        // Load Sugar count
-        try {
-            const sugar = await apiGet('/user/sugar');
-            document.getElementById('stat-sugar').textContent =
-                Array.isArray(sugar) ? sugar.length : 0;
-        } catch(e) { document.getElementById('stat-sugar').textContent = '0'; }
-
-        // Load Temperature count
-        try {
-            const temp = await apiGet('/user/temperature');
-            document.getElementById('stat-temp').textContent =
-                Array.isArray(temp) ? temp.length : 0;
-        } catch(e) { document.getElementById('stat-temp').textContent = '0'; }
     }
 
     loadDashboard();
