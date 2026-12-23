@@ -175,6 +175,7 @@ Render's free plan sleeps after 15 idle minutes, so the next visit takes a minut
 |--------|-----|-------------|
 | GET | /api/admin/dashboard/stats | Dashboard stats |
 | GET | /api/admin/users | All registered users |
+| PUT | /api/admin/users/{id}/reset-password | Set and return a temporary password |
 | GET | /api/admin/ranges | All test ranges |
 | GET | /api/admin/ranges/{id} | Single range |
 | PUT | /api/admin/ranges/{id} | Edit range |
