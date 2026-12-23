@@ -47,7 +47,7 @@
                             <div class="table-responsive">
                                 <table class="table table-bordered table-striped mb-0">
                                     <thead>
-                                        <tr><th>S.No</th><th>Test Type|Blood Sugar (mg/dl)|Date|Status</th></tr>
+                                        <tr><th>S.No</th><th>Test Type</th><th>Blood Sugar (mg/dl)</th><th>Date</th><th>Status</th></tr>
                                     </thead>
                                     <tbody id="report-tbody"></tbody>
                                 </table>
@@ -72,15 +72,20 @@
             const data = await apiGet('/user/members');
             const sel = document.getElementById('member');
             if (Array.isArray(data)) data.forEach(m => {
-                sel.innerHTML += '<option value="' + m.id + '">' + m.fullName + '</option>';
+                sel.innerHTML += '<option value="' + m.id + '">' + esc(m.fullName) + '</option>';
             });
         }
         loadMembers();
-        function getBpStatus(sys, dia) {
-            if (sys <= 90 && dia <= 60) return '<span class="badge badge-info">Low BP</span>';
-            if (sys < 120 && dia < 80) return '<span class="badge badge-success">Normal BP</span>';
-            if (sys < 140 && dia < 90) return '<span class="badge badge-warning">Little High BP</span>';
-            return '<span class="badge badge-danger">High BP</span>';
+        function getSugarStatus(val, type) {
+            if (type === 'FBS') {
+                if (val <= 100) return '<span class="badge badge-success">Normal</span>';
+                if (val <= 125) return '<span class="badge badge-warning">Prediabetes</span>';
+                return '<span class="badge badge-danger">Diabetes</span>';
+            } else {
+                if (val <= 140) return '<span class="badge badge-success">Normal</span>';
+                if (val <= 200) return '<span class="badge badge-warning">Prediabetes</span>';
+                return '<span class="badge badge-danger">Diabetes</span>';
+            }
         }
         async function generateReport(e) {
             e.preventDefault();
@@ -95,11 +100,11 @@
                 const tbody = document.getElementById('report-tbody');
                 document.getElementById('results-section').style.display = 'block';
                 if (records.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No records found for this date range.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No records found for this date range.</td></tr>';
                 } else {
                     tbody.innerHTML = records.map((r, i) => `
-                        <tr><td>${i+1}</td><td>${r.sys}</td><td>${r.dia}</td><td>${r.pulses}</td>
-                        <td>${formatDate(r.enterDate)}</td><td>${getBpStatus(r.sys, r.dia)}</td></tr>`).join('');
+                        <tr><td>${i+1}</td><td>${r.typeoftest === 'FBS' ? 'Fasting (FBS)' : 'Post Meal (PPBS)'}</td><td>${r.bloodSugar}</td>
+                        <td>${formatDate(r.enterDate)}</td><td>${getSugarStatus(r.bloodSugar, r.typeoftest)}</td></tr>`).join('');
                 }
             } catch (err) {
                 alert('Error loading report.');

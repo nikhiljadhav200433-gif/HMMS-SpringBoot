@@ -59,7 +59,7 @@
             const sel = document.getElementById('member');
             sel.innerHTML = '<option value="">Choose Family Member</option>';
             if (Array.isArray(data)) data.forEach(m => {
-                sel.innerHTML += '<option value="' + m.id + '">' + m.fullName + '</option>';
+                sel.innerHTML += '<option value="' + m.id + '">' + esc(m.fullName) + '</option>';
             });
         }
         loadMembers();

@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: hmms
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /index.html
+    envVars:
+      - key: TZ
+        value: Asia/Kolkata
+      - key: JWT_SECRET
+        generateValue: true
+      # You type these in the Render dashboard
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false

@@ -98,7 +98,7 @@
         const errDiv=document.getElementById('login-error');
         btn.disabled=true;btn.classList.add('loading');errDiv.classList.remove('show');
         try{
-            const res=await fetch('http://localhost:8080/api/auth/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})});
+            const res=await fetch(API_BASE + '/auth/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})});
             const data=await res.json();
             if(data.success){
                 localStorage.setItem('hmms_admin_token',data.token);
@@ -106,7 +106,7 @@
                 localStorage.setItem('hmms_admin_name',data.adminName||data.userName);
                 window.location.href='dashboard.html';
             }else{errDiv.textContent=data.message||'Invalid credentials.';errDiv.classList.add('show');}
-        }catch(err){errDiv.textContent='Server not reachable. Please check Spring Boot is running on port 8080.';errDiv.classList.add('show');}
+        }catch(err){errDiv.textContent='Server not reachable. Please try again in a minute.';errDiv.classList.add('show');}
         btn.disabled=false;btn.classList.remove('loading');
     }
 </script>

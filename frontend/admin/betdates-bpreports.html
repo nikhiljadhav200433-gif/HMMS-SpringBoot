@@ -130,7 +130,7 @@
                 tbody.innerHTML = data.map((r, i) => `
                     <tr>
                         <td>${i + 1}</td>
-                        <td>${r.memberName || '-'}</td>
+                        <td>${esc(r.memberName || '-')}</td>
                         <td>${r.sys != null ? r.sys : '-'}</td>
                         <td>${r.dia != null ? r.dia : '-'}</td>
                         <td>${r.pulses != null ? r.pulses : '-'}</td>

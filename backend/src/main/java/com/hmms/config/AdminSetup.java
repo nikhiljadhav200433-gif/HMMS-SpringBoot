@@ -3,6 +3,7 @@ package com.hmms.config;
 import com.hmms.model.Admin;
 import com.hmms.repository.AdminRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -11,7 +12,7 @@ import java.util.List;
 
 /**
  * AdminSetup - Runs at startup.
- * - If no admin exists: creates default admin (username=admin, password=admin123)
+ * - If no admin exists: creates default admin (username=admin, password from app.admin.password)
  * - If admin exists but has a bad/invalid BCrypt hash: re-encodes password properly
  *
  * This fixes the issue where the SQL file inserted an invalid BCrypt hash
@@ -24,7 +25,9 @@ public class AdminSetup implements CommandLineRunner {
     @Autowired private PasswordEncoder passwordEncoder;
 
     private static final String DEFAULT_USERNAME = "admin";
-    private static final String DEFAULT_PASSWORD = "admin123";
+    // admin123 for local dev; the prod profile requires ADMIN_PASSWORD
+    @Value("${app.admin.password}")
+    private String defaultPassword;
 
     @Override
     public void run(String... args) {
@@ -37,9 +40,9 @@ public class AdminSetup implements CommandLineRunner {
             admin.setUserName(DEFAULT_USERNAME);
             admin.setMobileNumber(9797789798L);
             admin.setEmail("admin@gmail.com");
-            admin.setPassword(passwordEncoder.encode(DEFAULT_PASSWORD));
+            admin.setPassword(passwordEncoder.encode(defaultPassword));
             adminRepo.save(admin);
-            System.out.println("✅ Default admin created: username=admin, password=admin123");
+            System.out.println("✅ Default admin created: username=admin");
 
         } else {
             // Admin exists — check if password hash is valid BCrypt
@@ -52,11 +55,11 @@ public class AdminSetup implements CommandLineRunner {
 
                 if (!isValidBcrypt) {
                     // Bad hash found — re-encode with default password
-                    admin.setPassword(passwordEncoder.encode(DEFAULT_PASSWORD));
+                    admin.setPassword(passwordEncoder.encode(defaultPassword));
                     adminRepo.save(admin);
                     System.out.println("⚠️  Admin '" + admin.getUserName()
                         + "' had invalid password hash. Reset to: username="
-                        + admin.getUserName() + ", password=admin123");
+                        + admin.getUserName() + ", password=app.admin.password");
                 } else {
                     System.out.println("✅ Admin '" + admin.getUserName() + "' password hash is valid.");
                 }

@@ -27,6 +27,7 @@
                                         <th>Mobile</th>
                                         <th>Email</th>
                                         <th>Reg Date</th>
+                                        <th>Action</th>
                                     </tr>
                                 </thead>
                                 <tbody id="users-tbody">
@@ -35,6 +36,19 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="reset-modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title">Password Reset</h5></div>
+                <div class="modal-body">
+                    <p>Temporary password for <b id="reset-name"></b>:</p>
+                    <input type="text" id="reset-password" class="form-control" readonly onclick="this.select()">
+                    <p class="mt-3 mb-0">Copy it now, it will not be shown again. Ask the user to log in with it and change it in Settings.</p>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-primary" data-dismiss="modal">Done</button></div>
             </div>
         </div>
     </div>
@@ -57,7 +71,7 @@
                 const tbody = document.getElementById('users-tbody');
 
                 if (!Array.isArray(data) || data.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No users found.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No users found.</td></tr>';
                     // Init DataTable even if empty
                     $('#users-table').DataTable();
                     return;
@@ -69,11 +83,12 @@
                         <td>
                             <img width="28" height="28" src="assets/img/user.jpg"
                                  class="rounded-circle m-r-5" alt="">
-                            ${u.fullName}
+                            ${esc(u.fullName)}
                         </td>
-                        <td>${u.mobileNumber || '-'}</td>
-                        <td>${u.email}</td>
+                        <td>${esc(u.mobileNumber || '-')}</td>
+                        <td>${esc(u.email)}</td>
                         <td>${formatDate(u.regDate)}</td>
+                        <td><button type="button" class="btn btn-sm btn-warning reset-btn" data-id="${u.id}" data-name="${esc(u.fullName)}">Reset Password</button></td>
                     </tr>`).join('');
 
                 // Initialize DataTable AFTER data is loaded
@@ -81,10 +96,27 @@
 
             } catch (e) {
                 document.getElementById('users-tbody').innerHTML =
-                    '<tr><td colspan="5" style="text-align:center;color:red;">Error loading users. Check console.</td></tr>';
+                    '<tr><td colspan="6" style="text-align:center;color:red;">Error loading users. Check console.</td></tr>';
                 console.error('Load users error:', e);
             }
         }
+
+        // Delegated, so it also works on rows DataTables adds when paging
+        $('#users-table').on('click', '.reset-btn', async function () {
+            const name = this.dataset.name;
+            if (!confirm('Reset the password for ' + name + '? Their current password will stop working.')) return;
+            this.disabled = true;
+            try {
+                const data = await apiPut('/admin/users/' + this.dataset.id + '/reset-password', {}, adminAuthHeaders());
+                document.getElementById('reset-name').textContent = name;
+                document.getElementById('reset-password').value = data.temporaryPassword;
+                $('#reset-modal').modal({ backdrop: 'static' });
+            } catch (e) {
+                alert('Could not reset password: ' + e.message);
+            }
+            this.disabled = false;
+        });
+        $('#reset-modal').on('hidden.bs.modal', () => { document.getElementById('reset-password').value = ''; });
 
         loadUsers();
     </script>

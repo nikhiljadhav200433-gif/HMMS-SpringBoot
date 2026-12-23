@@ -14,6 +14,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.SecureRandom;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -56,6 +57,25 @@ public class AdminController {
         // Remove passwords before sending
         users.forEach(u -> u.setPassword(null));
         return ResponseEntity.ok(users);
+    }
+
+    // ===== RESET A USER'S PASSWORD =====
+    // Sets a random temporary password and returns it once, for the admin to pass on.
+    @PutMapping("/users/{id}/reset-password")
+    public ResponseEntity<?> resetUserPassword(@PathVariable Long id, Authentication auth) {
+        Optional<User> userOpt = userRepo.findById(id);
+        if (userOpt.isEmpty()) {
+            return ResponseEntity.status(404).body(Map.of("success", false, "message", "User not found"));
+        }
+        // No look-alike characters (0/O, 1/l/I), as it may be read out over the phone
+        String chars = "ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
+        StringBuilder temporary = new StringBuilder();
+        new SecureRandom().ints(12, 0, chars.length()).forEach(i -> temporary.append(chars.charAt(i)));
+
+        User user = userOpt.get();
+        user.setPassword(passwordEncoder.encode(temporary));
+        userRepo.save(user);
+        return ResponseEntity.ok(Map.of("success", true, "temporaryPassword", temporary.toString()));
     }
 
     // ===== GET ALL MEMBERS (for report dropdown) =====

@@ -47,7 +47,7 @@
                             <div class="table-responsive">
                                 <table class="table table-bordered table-striped mb-0">
                                     <thead>
-                                        <tr><th>S.No</th><th>SYS</th><th>DIA</th><th>Pulses</th><th>Date</th><th>Status</th></tr>
+                                        <tr><th>S.No</th><th>Temperature (&deg;F)</th><th>Date</th><th>Status</th></tr>
                                     </thead>
                                     <tbody id="report-tbody"></tbody>
                                 </table>
@@ -72,15 +72,14 @@
             const data = await apiGet('/user/members');
             const sel = document.getElementById('member');
             if (Array.isArray(data)) data.forEach(m => {
-                sel.innerHTML += '<option value="' + m.id + '">' + m.fullName + '</option>';
+                sel.innerHTML += '<option value="' + m.id + '">' + esc(m.fullName) + '</option>';
             });
         }
         loadMembers();
-        function getBpStatus(sys, dia) {
-            if (sys <= 90 && dia <= 60) return '<span class="badge badge-info">Low BP</span>';
-            if (sys < 120 && dia < 80) return '<span class="badge badge-success">Normal BP</span>';
-            if (sys < 140 && dia < 90) return '<span class="badge badge-warning">Little High BP</span>';
-            return '<span class="badge badge-danger">High BP</span>';
+        function getTempStatus(t) {
+            if (t < 97) return '<span class="badge badge-info">Low Temp</span>';
+            if (t <= 98.6) return '<span class="badge badge-success">Normal</span>';
+            return '<span class="badge badge-danger">Fever</span>';
         }
         async function generateReport(e) {
             e.preventDefault();
@@ -95,11 +94,11 @@
                 const tbody = document.getElementById('report-tbody');
                 document.getElementById('results-section').style.display = 'block';
                 if (records.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No records found for this date range.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">No records found for this date range.</td></tr>';
                 } else {
                     tbody.innerHTML = records.map((r, i) => `
-                        <tr><td>${i+1}</td><td>${r.sys}</td><td>${r.dia}</td><td>${r.pulses}</td>
-                        <td>${formatDate(r.enterDate)}</td><td>${getBpStatus(r.sys, r.dia)}</td></tr>`).join('');
+                        <tr><td>${i+1}</td><td>${r.bodyTemperature} &deg;F</td>
+                        <td>${formatDate(r.enterDate)}</td><td>${getTempStatus(r.bodyTemperature)}</td></tr>`).join('');
                 }
             } catch (err) {
                 alert('Error loading report.');

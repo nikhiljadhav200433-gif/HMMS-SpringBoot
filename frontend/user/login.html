@@ -121,7 +121,7 @@
         btn.disabled = true; btn.classList.add('loading');
         errDiv.classList.remove('show');
         try {
-            const res = await fetch('http://localhost:8080/api/auth/user/login', {
+            const res = await fetch(API_BASE + '/auth/user/login', {
                 method:'POST', headers:{'Content-Type':'application/json'},
                 body: JSON.stringify({emailormob, password})
             });
@@ -135,7 +135,7 @@
                 showErr(data.message || 'Invalid credentials. Please try again.');
             }
         } catch (err) {
-            showErr('Cannot reach server. Please make sure Spring Boot is running on port 8080.');
+            showErr('Cannot reach server. Please try again in a minute.');
         }
         btn.disabled = false; btn.classList.remove('loading');
     }
