@@ -164,9 +164,9 @@
             tbody.innerHTML = users.slice(0, 5).map((u, i) => `
                 <tr>
                     <td>${i + 1}</td>
-                    <td><img src="assets/img/user.jpg" width="26" height="26" class="rounded-circle" style="margin-right:8px"> ${u.fullName || u.name || '-'}</td>
-                    <td>${u.email || '-'}</td>
-                    <td>${u.mobileNumber || u.mobile || '-'}</td>
+                    <td><img src="assets/img/user.jpg" width="26" height="26" class="rounded-circle" style="margin-right:8px"> ${esc(u.fullName || u.name || '-')}</td>
+                    <td>${esc(u.email || '-')}</td>
+                    <td>${esc(u.mobileNumber || u.mobile || '-')}</td>
                 </tr>`).join('');
         } catch(e) {
             tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#94a3b8">Could not load users.</td></tr>';

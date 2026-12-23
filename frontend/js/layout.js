@@ -44,7 +44,7 @@ function injectUserLayout() {
               <img class="rounded-circle" src="assets/img/user.jpg" width="28" alt="User" style="border:2px solid rgba(255,255,255,0.3)">
               <span class="status online"></span>
             </span>
-            &nbsp;<span class="user-name" id="header-username">${fullName}</span>
+            &nbsp;<span class="user-name" id="header-username">${esc(fullName)}</span>
           </a>
           <div class="dropdown-menu">
             <a class="dropdown-item" href="profile.html"><i class="fa fa-user-o" style="width:16px;margin-right:8px;color:#0d9488"></i>My Profile</a>
@@ -139,7 +139,7 @@ function injectAdminLayout() {
               <img class="rounded-circle" src="assets/img/user.jpg" width="28" alt="Admin" style="border:2px solid rgba(255,255,255,0.3)">
               <span class="status online"></span>
             </span>
-            &nbsp;<span class="user-name">${adminName}</span>
+            &nbsp;<span class="user-name">${esc(adminName)}</span>
           </a>
           <div class="dropdown-menu">
             <a class="dropdown-item" href="profile.html"><i class="fa fa-user-o" style="width:16px;margin-right:8px;color:#0d9488"></i>My Profile</a>

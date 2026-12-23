@@ -72,7 +72,7 @@
             const data = await apiGet('/user/members');
             const sel = document.getElementById('member');
             if (Array.isArray(data)) data.forEach(m => {
-                sel.innerHTML += '<option value="' + m.id + '">' + m.fullName + '</option>';
+                sel.innerHTML += '<option value="' + m.id + '">' + esc(m.fullName) + '</option>';
             });
         }
         loadMembers();

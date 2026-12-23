@@ -128,7 +128,7 @@
                 tbody.innerHTML = data.map((r, i) => `
                     <tr>
                         <td>${i + 1}</td>
-                        <td>${r.memberName || '-'}</td>
+                        <td>${esc(r.memberName || '-')}</td>
                         <td>${r.bodyTemperature != null ? r.bodyTemperature : '-'}</td>
                         <td>${formatDate(r.enterDate)}</td>
                     </tr>`).join('');

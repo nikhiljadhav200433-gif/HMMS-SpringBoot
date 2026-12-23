@@ -69,7 +69,7 @@
                     document.getElementById('member-info-row').innerHTML = `
                         <div class="col-md-12">
                             <div class="card-box" style="padding:12px;">
-                                <b>${data.member.fullName}</b> | Age: ${data.member.age} | Gender: ${data.member.gender} | Weight: ${data.member.weight} | Relation: ${data.member.relation}
+                                <b>${esc(data.member.fullName)}</b> | Age: ${esc(data.member.age)} | Gender: ${esc(data.member.gender)} | Weight: ${esc(data.member.weight)} | Relation: ${esc(data.member.relation)}
                             </div>
                         </div>`;
                 }

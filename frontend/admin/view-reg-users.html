@@ -69,10 +69,10 @@
                         <td>
                             <img width="28" height="28" src="assets/img/user.jpg"
                                  class="rounded-circle m-r-5" alt="">
-                            ${u.fullName}
+                            ${esc(u.fullName)}
                         </td>
-                        <td>${u.mobileNumber || '-'}</td>
-                        <td>${u.email}</td>
+                        <td>${esc(u.mobileNumber || '-')}</td>
+                        <td>${esc(u.email)}</td>
                         <td>${formatDate(u.regDate)}</td>
                     </tr>`).join('');
 

@@ -66,9 +66,9 @@
                     <tr>
                         <td>${i+1}</td>
                         <td><img width="28" height="28" src="assets/img/user.jpg"
-                            class="rounded-circle m-r-5" alt=""> ${m.fullName}</td>
-                        <td>${m.age}</td><td>${m.weight}</td>
-                        <td>${m.gender}</td><td>${m.relation}</td>
+                            class="rounded-circle m-r-5" alt=""> ${esc(m.fullName)}</td>
+                        <td>${esc(m.age)}</td><td>${esc(m.weight)}</td>
+                        <td>${esc(m.gender)}</td><td>${esc(m.relation)}</td>
                         <td class="text-right">
                             <a href="view-temparturehistory.html?memberId=${m.id}" class="btn btn-sm btn-primary">
                                 <i class="fa fa-eye"></i> View

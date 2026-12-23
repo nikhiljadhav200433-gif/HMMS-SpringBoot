@@ -946,13 +946,14 @@
         }, { threshold: 0.1 });
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     </script>
+    <script src="js/api.js"></script>
     <script>
         // ═══════ HERO VITALS CARD — real logged-in user data only ═══════
         // No fabricated names/numbers are ever shown. If not logged in, or
         // no data exists yet, the card stays in its honest "no data" state
         // (see default HTML values above).
         (function loadHeroVitals() {
-            const HV_API_BASE = 'http://localhost:8080/api';
+            const HV_API_BASE = API_BASE;
             const token = localStorage.getItem('hmms_token');
             if (!token) return; // stay in default "sign in" placeholder state
 

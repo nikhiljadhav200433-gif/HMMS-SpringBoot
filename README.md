@@ -100,12 +100,38 @@ Open: frontend/index.html
 
 ---
 
-## Default Login Credentials
+## Default Login Credentials (local only)
 
 | Role  | Username / Email | Password |
 |-------|-----------------|----------|
 | Admin | admin           | admin123 |
 | User  | Register via UI | any      |
+
+---
+
+## Deploy Online (free)
+
+One Docker container serves both the frontend and the API; the database is hosted separately.
+
+**1. Database: [TiDB Cloud Starter](https://tidbcloud.com)** (MySQL-compatible)
+1. Create a Starter instance, preferably in Singapore.
+2. In the SQL editor run `CREATE DATABASE hmmsdb;`. Do not import the `.sql` file; the app creates its own tables.
+3. Click **Connect**, generate a password, and note the host, port and username.
+
+**2. App: [Render](https://render.com)**
+1. **New → Blueprint**, then select this repository and the branch containing `render.yaml`.
+2. Fill in the values it asks for:
+
+| Variable | Value |
+|----------|-------|
+| `DB_URL` | `jdbc:mysql://HOST:PORT/hmmsdb?sslMode=VERIFY_IDENTITY` |
+| `DB_USERNAME` | username from step 1 |
+| `DB_PASSWORD` | password from step 1 |
+| `ADMIN_PASSWORD` | a strong password of your choice |
+
+`JWT_SECRET` is generated automatically. `ADMIN_PASSWORD` is only used to create the first admin; after that, change it from the admin Settings page.
+
+Render's free plan sleeps after 15 idle minutes, so the next visit takes a minute or more to load.
 
 ---
 

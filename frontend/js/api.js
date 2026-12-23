@@ -3,7 +3,16 @@
 // All frontend pages use this file for API calls
 // =============================================
 
-const API_BASE = 'http://localhost:8080/api';
+// Live site: the backend serves these pages, so the API is on the same origin.
+// Local dev (file:// or VS Code Live Server): use the backend on port 8080.
+const API_BASE = (location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname))
+    ? 'http://localhost:8080/api'
+    : '/api';
+
+// Escape user-entered text before putting it into innerHTML
+function esc(v) {
+    return String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+}
 
 // ---- Auth helpers ----
 function getToken() { return localStorage.getItem('hmms_token'); }
